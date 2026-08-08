@@ -1,35 +1,39 @@
 # alessiorovere.github.io — Academic website
 
-Personal academic website for Alessio Rovere, built with [Academic Pages](https://github.com/academicpages/academicpages.github.io) (a Jekyll theme forked from [Minimal Mistakes](https://mmistakes.github.io/minimal-mistakes/)) and hosted on GitHub Pages.
+Personal academic website for Alessio Rovere, built with [al-folio](https://github.com/alshedivat/al-folio) (Jekyll, gem-based v1.x architecture) and deployed to GitHub Pages via GitHub Actions.
 
 ## Structure
 
-- `_config.yml` — site-wide settings (title, bio, social/academic links, navigation behavior)
-- `_data/navigation.yml` — top navigation menu
-- `_pages/about.md` — homepage bio
-- `_pages/cv.md` — full curriculum vitae (education, positions, service, funding, mentoring, metrics, etc.)
-- `_publications/` — one Markdown file per publication (generated from `sample.bib`; see `Resume_AR/` for the LaTeX CV and BibTeX source)
-- `_talks/` — invited seminars and talks
-- `_teaching/` — courses taught
-- `files/` — downloadable PDFs (full CV in English and Italian)
-- `images/cv/` — bibliometric charts shown on the CV page
+- `_config.yml` — site-wide settings (title, keywords, `scholar` block for author-name highlighting, nav toggles). Contains a required `al_folio:` contract block near the top — do not remove those keys.
+- `_data/socials.yml` — email, ORCID, Google Scholar, ResearchGate, GitHub, LinkedIn, CV download link
+- `_data/cv.yml` — full CV data (education, positions, service, funding, mentoring, skills), rendered by `_pages/cv.md` (`cv_format: rendercv`)
+- `_bibliography/papers.bib` — all 171 publications; rendered automatically on `_pages/publications.md` via jekyll-scholar. Author name "Rovere" is auto-highlighted per the `scholar.last_name`/`first_name` config.
+- `_teachings/` — one file per course taught (see front matter fields: `title`, `year`, `course_id`, `description`, `instructor`, `term`, `location`)
+- `_news/` — short announcements shown on the About page
+- `_pages/about.md` — homepage bio and profile
+- `assets/pdf/` — downloadable CV PDFs (English & Italian, generated from the LaTeX CV in `Resume_AR/`)
+
+## Updating content
+
+- **CV**: edit `_data/cv.yml` directly. Sections are free-form; each entry's fields determine how it renders (e.g. `institution/studyType` → education entry, `company/position` → experience entry, `title/awarder` → award entry).
+- **Publications**: edit `_bibliography/papers.bib` (standard BibTeX). New entries appear automatically, grouped by year, most recent first.
+- **Talks/courses**: add a file to `_teachings/` (only `layout: course`, `title`, `year`, `course_id` are required).
+- **News**: add a file to `_news/` (see existing files for the inline-announcement format).
 
 ## Local preview
 
 ```bash
 bundle install
+npm ci
 bundle exec jekyll serve
 ```
 
 Then open `http://localhost:4000/Resume/`.
 
-## Updating content
-
-- Edit `_pages/cv.md` directly for CV sections (education, positions, service, funding, etc.)
-- Add/edit files in `_publications/`, `_talks/`, `_teaching/` for those sections — each is a Markdown file with YAML front matter (title, date, venue, etc.)
-- Replace `images/profile.jpg` with a real headshot at any time
-- To regenerate `_publications/` from an updated BibTeX file, see the conversion script noted in the project history (parses BibTeX with `bibtexparser` + `pylatexenc`, one Markdown file per entry)
-
 ## Publishing
 
-This repo is configured as a **project page** (`Alerovere/Resume`), so GitHub Pages will serve it at `https://alerovere.github.io/Resume/`. In the repo's Settings → Pages, set the source to the branch you deploy from (e.g. `main`), and GitHub will build the site automatically with `github-pages` gem (no custom CI needed).
+This repo is a **project page** (`Alerovere/Resume`), so the site is served at `https://alerovere.github.io/Resume/`.
+
+Deployment is handled by `.github/workflows/deploy.yml` **at the repository root** (not inside `docs/`), which builds this `docs/` folder with Jekyll/Bundler and pushes the compiled site to the `gh-pages` branch. In the repo's Settings → Pages, set **Source: Deploy from a branch**, branch **`gh-pages`**, folder **`/ (root)`** — this branch is created automatically after the first successful Action run (check the **Actions** tab after your first push).
+
+Note: unlike a plain "docs folder" GitHub Pages site, this theme requires the Actions workflow to build it (it uses several Ruby gems and Tailwind CSS that GitHub's built-in Jekyll processor doesn't support). If the Actions run fails, check the workflow log — the two most likely causes are a YAML formatting error in `_config.yml`/`_data/*.yml` or a malformed BibTeX entry in `_bibliography/papers.bib`.

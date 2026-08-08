@@ -1,0 +1,5 @@
+# Cache of per-publication citation counts (used by the al_citations gem for
+# Google Scholar / Altmetric / Dimensions badges on the Publications page).
+# Populate by running bin/update_scholar_citations.py against your Google
+# Scholar profile (see _data/socials.yml -> scholar_userid), or leave empty —
+# badges simply won't display if there's no cached data for an entry.

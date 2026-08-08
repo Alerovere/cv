@@ -1,11 +1,28 @@
 ---
+layout: about
+title: about
 permalink: /
-title: "Alessio Rovere"
-excerpt: "Alessio Rovere - Academic homepage"
-author_profile: true
-redirect_from:
-  - /about/
-  - /about.html
+subtitle: Full Professor of Physical Geography, Ca' Foscari University of Venice
+
+profile:
+  align: right
+  image: prof_pic.jpg
+  image_circular: false
+  more_info: >
+    <p>Department of Environmental Sciences, Informatics and Statistics</p>
+    <p>Università Ca' Foscari Venezia</p>
+    <p>Venice, Italy</p>
+
+selected_papers: false
+social: true
+
+announcements:
+  enabled: true
+  scrollable: true
+  limit: 5
+
+latest_posts:
+  enabled: false
 ---
 
 I am a Full Professor of Physical Geography at the [Department of Environmental Sciences, Informatics and Statistics](https://www.unive.it/dais) of Ca' Foscari University of Venice, Italy. My research focuses on coastal geomorphology and past sea-level changes, spanning field sites from the Mediterranean to the tropics and the polar regions.
@@ -16,8 +33,12 @@ Between 2019 and 2025 I led WARMCOASTS, an ERC Starting Grant project on sea lev
 
 I have authored or co-authored more than 100 papers in international journals, edit for *Earth System Science Data* and *Climate of the Past*, and served as a Contributing Author for the IPCC Sixth Assessment Report (AR6, Working Group 1). I currently chair the Coastal and Marine Processes Commission of INQUA (International Union for Quaternary Science).
 
-Beyond research, I enjoy communicating science to broader audiences through the [@CoastalScience](https://www.youtube.com/@CoastalScience) YouTube channel and the "Storie di Mare" podcast.
+Beyond research, I enjoy communicating science to broader audiences through the [@CoastalScience](https://www.youtube.com/@CoastalScience) YouTube channel and the "Storie di Mare" podcast. See the [CV page]({{ "/cv/" | relative_url }}) for a full academic history, and [Publications]({{ "/publications/" | relative_url }}) for the complete list of papers and datasets.
 
-A full curriculum vitae is available on the [CV page]({{ "/cv/" | relative_url }}), or as a [downloadable PDF]({{ "/files/Resume_full_ENG.pdf" | relative_url }}).
+### Research output
 
-**Contact**: [alessio.rovere@unive.it](mailto:alessio.rovere@unive.it)
+<div style="display:flex; flex-wrap:wrap; gap:1em; margin-top:1em;">
+  <img src="{{ '/assets/img/cv/products_per_year.png' | relative_url }}" alt="Research products per year" style="max-width:100%; width:460px;">
+  <img src="{{ '/assets/img/cv/citations.png' | relative_url }}" alt="Citations over time" style="max-width:100%; width:460px;">
+</div>
+
