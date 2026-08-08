@@ -1,0 +1,4 @@
+User-agent: *
+Disallow:
+
+Sitemap: https://alerovere.github.io/Resume/sitemap.xml
