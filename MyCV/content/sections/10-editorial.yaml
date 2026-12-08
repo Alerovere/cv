@@ -20,16 +20,16 @@ entries:
     subtitle: Editor
     when: 2022 to 2026-09
     text:
-      en: I served as an editor for *Earth System Science Data*, an open-access journal published by Copernicus. The journal has a 2022 impact factor of 11.4. In this role, I have edited 15 manuscripts.
-      it: Sono stato editor per *Earth System Science Data*, una rivista open access pubblicata da Copernicus. La rivista ha un impact factor (2022) di 11.4. In questo ruolo, ho curato 15 manoscritti.
+      en: Editor of this Copernicus open-access journal.
+      it: Editor di questa rivista open access di Copernicus.
     short: editorial
 
   - title: Climate of the Past
     subtitle: Editor
     when: 2022 to 2026-09
     text:
-      en: I served as an editor for *Climate of the Past*, an open-access journal published by Copernicus. The journal has a 2022 impact factor of 4.3. In this role, I have edited 21 manuscripts.
-      it: Sono stato editor per *Climate of the Past*, una rivista open access pubblicata da Copernicus. La rivista ha un impact factor (2022) di 4.3. In questo ruolo, ho curato 21 manoscritti.
+      en: Editor of this Copernicus open-access journal.
+      it: Editor di questa rivista open access di Copernicus.
     short: editorial
 
   - title: UAVs in Environmental Sciences
@@ -58,8 +58,8 @@ entries:
       it: Editor di Special Issue
     when: 2017 to 2018
     text:
-      en: I was an editor for the *Quaternary Science Reviews* Special Issue titled *"Inception of a Global Atlas of Sea Levels since the Last Glacial Maximum"*. Quaternary Science Reviews is a journal published by Elsevier and has a 2022 impact factor of 4.
-      it: Sono stato editor per la Special Issue di *Quaternary Science Reviews* intitolata *"Inception of a Global Atlas of Sea Levels since the Last Glacial Maximum"*. Quaternary Science Reviews è una rivista pubblicata da Elsevier e ha un impact factor (2022) di 4.
+      en: Special Issue *"Inception of a Global Atlas of Sea Levels since the Last Glacial Maximum"* (Elsevier).
+      it: Special Issue *"Inception of a Global Atlas of Sea Levels since the Last Glacial Maximum"* (Elsevier).
     short: editorial
 
   - title: Alpine and Mediterranean Quaternary

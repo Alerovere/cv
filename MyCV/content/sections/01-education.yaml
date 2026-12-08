@@ -10,8 +10,8 @@ title:
   en: Academic Qualifications
   it: Titoli di studio accademici
 intro:
-  en: My academic studies took place at the University of Genoa, Italy, renowned for its excellence in marine environmental sciences and geosciences. I won two degree awards, one for my bachelor's thesis and one for my master's thesis. During my Ph.D., I participated in several research stays abroad and earned the *"European Ph.D. Label"*.
-  it: Il mio percorso accademico si è svolto presso l'Università di Genova, Italia, rinomata per la sua eccellenza nelle scienze ambientali marine e nelle geoscienze. Ho vinto due premi di laurea, uno per la tesi triennale e uno per la magistrale. Durante il mio dottorato, ho partecipato a diversi soggiorni di ricerca all'estero e ho ottenuto la *"European Ph.D. Label"*.
+  en: I studied at the University of Genoa, Italy. I won two degree awards, for my bachelor's and master's theses, and my Ph.D. earned the *"European Ph.D. Label"*.
+  it: Ho studiato all'Università di Genova. Ho vinto due premi di laurea, per la tesi triennale e per quella magistrale, e il mio dottorato ha ottenuto la *"European Ph.D. Label"*.
 
 entries:
 
@@ -20,13 +20,13 @@ entries:
     when: 2011-06
     text:
       en: |-
-        My Ph.D. research received the recognition *"European Ph.D. label"*. As such, it required at least six months of research abroad, thesis evaluation by two professors from different European countries, the participation of at least one committee member from a European country other than Italy, and the defense of the thesis in an official EU language other than Italian. My main supervisor was Prof. Marco Firpo.
+        Awarded the *"European Ph.D. label"* (research abroad and international evaluation). Supervisor: Prof. Marco Firpo.
         **Thesis**: *Rocky Coasts in the Ligurian Sea: Morphology, Evolution, and Management Aspects*.
-        **Periods abroad during Ph.D.**: University of Western Australia, AU (2010, 1 month); Brunel University, UK (2010, 4 months); University of the Aegean, GR (2010, 17 days); University of the Aegean, GR (2009, 1 month).
+        **Periods abroad**: University of Western Australia, AU (2010); Brunel University, UK (2010); University of the Aegean, GR (2009, 2010).
       it: |-
-        Il mio dottorato di ricerca ha ottenuto il riconoscimento *"European Ph.D. label"*. In quanto tale, ha richiesto almeno sei mesi di ricerca all'estero, la valutazione della tesi da parte di due professori provenienti da paesi europei distinti, la partecipazione di almeno un membro della commissione proveniente da un paese europeo diverso dall'Italia, e la difesa della tesi in una lingua ufficiale dell'UE diversa dall'italiano. Il mio principale supervisore è stato il Prof. Marco Firpo.
+        Riconoscimento *"European Ph.D. label"* (ricerca all'estero e valutazione internazionale). Supervisore: Prof. Marco Firpo.
         **Tesi**: *Rocky Coasts in the Ligurian Sea: Morphology, Evolution, and Management Aspects*.
-        **Periodi all'estero durante il dottorato**: University of Western Australia, AU (2010, 1 mese); Brunel University, UK (2010, 4 mesi); University of the Aegean, GR (2010, 17 giorni); University of the Aegean, GR (2009, 1 mese).
+        **Periodi all'estero**: University of Western Australia, AU (2010); Brunel University, UK (2010); University of the Aegean, GR (2009, 2010).
     short: education
 
   - title: Università degli Studi di Genova
@@ -36,14 +36,14 @@ entries:
     when: 2006-07
     text:
       en: |-
-        I completed a two-year master's degree in Marine Environmental Sciences, during which I received an ERASMUS scholarship. I graduated with a final grade of 110/110. My main supervisors were Prof. Marco Firpo and Prof. Carlo Nike Bianchi.
-        **Thesis**: *Cartography and Geomorphology of the Seabed in the Bergeggi Marine Protected Area (SV)* (thesis written in Italian).
-        **ERASMUS Scholarship**: Universidad de Las Palmas de Gran Canaria, ES (2004, 3 months, 18 days).
+        Supervisors: Prof. Marco Firpo and Prof. Carlo Nike Bianchi.
+        **Thesis**: *Cartography and Geomorphology of the Seabed in the Bergeggi Marine Protected Area (SV)* (in Italian).
+        **ERASMUS**: Universidad de Las Palmas de Gran Canaria, ES (2004).
         **Degree Award**: "Premio Parchi Cum Laude", Liguria Region (2010), second prize ex-aequo.
       it: |-
-        Ho completato un corso di laurea magistrale di due anni in Scienze Ambientali Marine, durante il quale ho ricevuto una borsa di studio ERASMUS. Ho conseguito un voto finale di 110/110. I miei principali supervisori sono stati il Prof. Marco Firpo e il Prof. Carlo Nike Bianchi.
+        Supervisori: Prof. Marco Firpo e Prof. Carlo Nike Bianchi.
         **Tesi**: *Cartografia e Geomorfologia del Fondale Marino nell'Area Marina Protetta di Bergeggi (SV).*
-        **Borsa di studio ERASMUS**: **2004** Universidad de Las Palmas de Gran Canaria, ES (3 mesi, 18 giorni).
+        **ERASMUS**: Universidad de Las Palmas de Gran Canaria, ES (2004).
         **Premio di Laurea**: "Premio Parchi Cum Laude", Regione Liguria (2010), secondo premio ex-aequo.
     short: education
 
@@ -54,11 +54,11 @@ entries:
     when: 2004-02
     text:
       en: |-
-        I completed a three-year undergraduate course in Environmental Sciences, graduating with the highest marks, 110/110. I conducted my thesis under the guidance of Prof. Carlo Nike Bianchi.
-        **Thesis**: *Geological and Geomorphological Features of the Seabed around Bergeggi Island related to the Establishment of the Marine Protected Area* (thesis written in Italian).
+        Supervisor: Prof. Carlo Nike Bianchi.
+        **Thesis**: *Geological and Geomorphological Features of the Seabed around Bergeggi Island related to the Establishment of the Marine Protected Area* (in Italian).
         **Degree Award**: "Prix Alain Vatrican 2003 (RAMOGE, Monaco)" first prize ex-aequo.
       it: |-
-        Ho completato un corso di laurea triennale in Scienze Ambientali, diplomandomi con il massimo dei voti, 110/110. Ho svolto la mia tesi sotto la guida del Prof. Carlo Nike Bianchi.
+        Supervisore: Prof. Carlo Nike Bianchi.
         **Tesi**: *Lineamenti geologici e geomorfologici dei fondali dell’Isola di Bergeggi legati all’istituzione dell’Area Marina Protetta*.
         **Premio di Laurea**: "Prix Alain Vatrican 2003 (RAMOGE, Monaco)" primo premio ex-aequo.
     short: education

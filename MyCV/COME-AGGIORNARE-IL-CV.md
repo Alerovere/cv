@@ -29,4 +29,5 @@ Ogni volta che cambia qualcosa nei file del CV (in `content/`), i PDF vanno rige
 
 - La rassegna stampa (sezione Media, file `content/sections/22-media.yaml`) compare solo nel CV lungo.
 - Ogni 6 mesi (8 giugno e 8 dicembre) Claude cerca le nuove uscite stampa e ti propone cosa aggiungere. Dopo che hai scelto, rilancia `./cv build`.
+- Il primo di ogni mese la GitHub Action "Update citations" aggiorna le citazioni e aggiunge in fondo a `content/publications.bib` le nuove pubblicazioni trovate su Scopus (cerca *Added automatically* per controllarle e, se serve, aggiungere `mentees = {Cognome}`). Per escludere una pubblicazione per sempre, scrivi il suo DOI in `content/publications-ignore.txt`.
 - Se il comando dà un errore, copia il messaggio e incollalo a Claude.

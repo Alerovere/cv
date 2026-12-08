@@ -84,3 +84,17 @@ Setup, once:
 
 To update by hand: `SCOPUS_API_KEY=... python3 tools/citations.py && ./cv build`.
 If a source fails, its previous numbers are kept. Change `from_year` in `citations.yaml` to choose the first year shown.
+
+## Website (GitHub Pages)
+
+`./cv build` also rebuilds the personal website in `docs/` (at the repository root), from the same files:
+section YAMLs, `profile.yaml`, `short-cv.yaml`, `citations.yaml`, `publications.bib` and the PDFs in `output/`.
+To rebuild only the site: `./cv website`. Preview it by opening `docs/index.html` in a browser.
+
+* Which section goes on which page is set in `PAGES` at the top of `tools/website.py`.
+  A new section file you add appears on the "CV" page automatically.
+* Colours and fonts: `tools/website/style.css`.
+* The research map is drawn from the `map:` block in `content/sections/21-research-map.yaml`.
+* Publishing, once: on GitHub, Settings > Pages > Build and deployment > Source "Deploy from a branch",
+  Branch `main`, folder `/docs`. The site is then at https://alerovere.github.io/Resume/.
+  After that, every commit that includes `docs/` updates the site, and the monthly citations Action does it too.

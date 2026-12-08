@@ -6,6 +6,7 @@
     ./cv check              validate content without compiling
     ./cv add                add an entry or list item interactively
     ./cv add-pub FILE.bib   add new publications from a BibTeX file (skips ones already present)
+    ./cv website            rebuild only the website (docs/ at the repository root; also done by ./cv build)
     ./cv map                redraw the research-areas infographic (needs matplotlib)
 
 Needs Python 3.9+, PyYAML and a TeX distribution (latexmk, pdflatex, xelatex, biber).
@@ -191,6 +192,10 @@ def check(state):
     for k in state["short"].get("selected_publications") or []:
         if k not in keys:
             errors.append("short-cv.yaml: selected publication %s is not in publications.bib" % k)
+    ids = {e.get("id") for sec in state["sections"] for e in (sec.get("entries") or [])}
+    for k in state["short"].get("current_roles") or []:
+        if k not in ids:
+            errors.append("short-cv.yaml: current role %s is not the id of any entry" % k)
     for tok in re.findall(r"\{\{(\w+):([\w-]+)\}\}", yaml.safe_dump(state["short"], allow_unicode=True)):
         if tok[0] == "count" and tok[1] not in {s["_key"] for s in state["sections"]}:
             errors.append("short-cv.yaml: no section called %s" % tok[1])
@@ -444,6 +449,11 @@ def render_short(state):
     def achievements(tag):
         return "\n".join(achievement(date_label(e.get("when"), short=True), T(e.get("subtitle"), "en", state) + ", " + T(e["title"], "en", state))
                          for e in tagged(tag))
+    def current_roles():
+        by_id = {e["id"]: e for e in entries if e.get("id")}
+        return "\n".join("\\job{%s}{%s}{%s}{}" % (esc(date_label(by_id[i].get("when"), short=True)), T(by_id[i]["title"], "en", state), T(by_id[i].get("subtitle"), "en", state))
+                         for i in s.get("current_roles") or [])
+
     cats, _, _ = pub_stats(state)
     contact = ["\\email{%s}" % p["email"], "\\location{%s}" % esc(p["address"])]
     if p.get("homepage"):
@@ -466,6 +476,7 @@ def render_short(state):
         "teaching": T(s.get("teaching", ""), "en", state), "mentoring": T(s.get("mentoring", ""), "en", state),
         "research": T(s.get("research", ""), "en", state), "open_data": open_data, "funding": T(s.get("funding", ""), "en", state),
         "conferences": "\n".join(achievement(str(x["label"]), T(x["text"], "en", state)) for x in s.get("conferences") or []),
+        "short.current": current_roles(),
         "short.work": jobs("work"), "short.education": jobs("education"), "short.honorary": achievements("honorary"),
         "short.service": achievements("service"), "short.editorial": achievements("editorial"),
         "short.publications": "{\\small I published \\textbf{%d journal articles}, \\textbf{%d other peer-reviewed articles}, and \\textbf{%d books or book chapters}.}"
@@ -681,6 +692,12 @@ def main(argv):
             if any(w.startswith("long") for w in which):
                 refresh_maps(state)
             build(state, which)
+            import website
+            website.build_site(state)
+        elif cmd == "website":
+            check(state)
+            import website
+            website.build_site(state)
         elif cmd == "tex":
             check(state)
             generate(state, argv[1:] or list(TARGETS))

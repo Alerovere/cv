@@ -6,8 +6,15 @@
 #               {{date:ID}} = the date of the entry with that id.
 
 tagline: |-
-  Ph.D. in Marine Sciences.
-  Full Professor in physical geography and geomorphology.
+  Full Professor of Physical Geography and Geomorphology.
+  Vice-Rector for Communication, Ca' Foscari University of Venice.
+
+# Shown at the top of page 1 under "Current roles". Use the `id:` of entries in the section files.
+current_roles:
+  - full-professor
+  - vice-rector
+  - inqua-president
+  - honorary-bremen
 
 about: I am a geoscientist specializing in the evolution of coastal areas. In particular I study coastal dynamics and sea-level changes at various timescales, from millions of years to decades. I am a passionate surfer, wing foiler and scuba diver.
 
@@ -25,7 +32,7 @@ teaching: I have been teaching several courses at the University of Bremen and C
 
 mentoring: I have mentored **{{count:postdocs}} postdoctoral researchers**. Upon leaving my team, several researchers have successfully transitioned to other academic positions or into industry roles. I supervised **{{count:phd-students}} doctoral students** until the completion of their thesis. I supervised as main or co-supervisor **{{count:theses}} BSc or MSc students** from different European Universities.
 
-research: My research spans a broad range of geographical areas, focusing on coastal and sea- level changes. I investigate **modern coastal transformations** in Germany and Ghana. In tropical areas like Moorea, Tahiti, and Fiji, my studies explore the **interactions between modern coastal processes and coral reef ecological dynamics**. Additionally, I examine **paleo sea-level variations (from the Holocene to the Pliocene)** in diverse locations such as the Mediterranean, USA, Cape Verde, the Bahamas, Aruba, Curaçao, Bonaire, Madagascar, Bermuda, Argentina, Brazil, Seychelles, South Africa, and Indonesia. My work also entails studying the **underwater topography of coral reefs** in the Maldives. I employ a variety of methodologies to tackle the complexities of marine and coastal geomorphology at these globally distributed sites. I have led research expeditions to all the aforementioned locations, overseeing logistics, securing research permits, and orchestrating the scientific organization of the fieldwork on multiple occasions.
+research: I study **modern coastal change** in the Mediterranean, Germany and Ghana, and the **links between coastal processes and coral reef ecology** in Moorea, Tahiti and Fiji. I reconstruct **past sea levels, from the Holocene to the Pliocene**, in the Mediterranean, the Caribbean, the US East Coast, South America, South Africa, the Indian Ocean and Indonesia, and **past storms** in the Bahamas and Cape Verde. I also map the **underwater topography of coral reefs** in the Maldives. I have led field expeditions to all these regions.
 
 open_data:
   intro: 'I share open-access datasets and presentations on the following platforms:'
@@ -38,8 +45,8 @@ open_data:
       url: https://figshare.com/authors/Alessio_Rovere/1379355
 
 funding: |-
-  **Research projects** - As **Principal Investigator**, I have successfully led several research projects, securing a total of **~4.25 million €** in funding. In particular, I led the WARMCOASTS Starting Grant from the European Research Council ({{date:warmcoasts}}) and I am PI of the MARINA ERC Proof of Concept grant ({{date:marina}}), and I started my own research group at the University of Bremen and at the Leibniz Center for Tropical Marine Research thanks to funding of the German Science Foundation. I have participated in several research projects as **Co-Principal Investigator**, for a total amount of **~1.35 million €**.
-  **Conferences and workshops** - I have played a significant role in organizing conferences and workshops, directly managing funds provided by various associations and institutions to cover expenses and support the participation of **young scientists and scientists from low-income or developing countries**. I have contributed to grant writing and the management of funds. Overall, since 2012 I secured **~78 thousand €** from scientific associations such as PAGES, INQUA and the EGU.
+  **Research projects** - As **Principal Investigator** I have raised **~4.8 million €**, including the ERC Starting Grant WARMCOASTS ({{date:warmcoasts}}) and the ERC Proof of Concept MARINA ({{date:marina}}). As **Co-Principal Investigator** I contributed to projects worth **~0.95 million €**.
+  **Conferences and workshops** - Since 2012 I have raised **~78 thousand €** from PAGES, INQUA and the EGU, mostly to support **young scientists and scientists from low-income countries**.
 
 conferences:
   - label: '2023'

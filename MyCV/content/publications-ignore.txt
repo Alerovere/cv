@@ -1,0 +1,3 @@
+# Publications and datasets that the monthly GitHub Action must NOT add from Scopus or Zenodo.
+# One per line: a DOI (e.g. 10.1038/s41561-018-0196-3 or a Zenodo DOI/concept DOI), a Scopus EID (2-s2.0-...) or the exact title.
+# Text after # is a comment. Errata are skipped automatically.

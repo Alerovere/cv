@@ -11,19 +11,20 @@ title:
   it: Esperienza di insegnamento e ricerca
 new_page: true
 intro:
-  en: After completing my Ph.D., my academic career has primarily been international. I spent two years in the United States at Columbia University, which is ranked 17th in the 2024 World University Rankings by THE, followed by eight years at Universität Bremen, recognized as a German *"University of Excellence"*. I returned to Italy in 2021. Since March 2014, just two years and nine months post-Ph.D., I have independently led my own research group.
-  it: Dopo aver completato il dottorato, la mia carriera accademica si è principalmente sviluppata all'estero. Ho trascorso due anni negli Stati Uniti presso la Columbia University, classificata al 17° posto nel World University Rankings 2024 di THE, e otto anni alla Universität Bremen, riconosciuta come *"Università di Eccellenza"* tedesca. Sono tornato in Italia nel 2021. Dal marzo 2014, a soli due anni e nove mesi dopo il dottorato, ho guidato in modo indipendente il mio gruppo di ricerca.
+  en: After my Ph.D. I worked abroad for ten years, at Columbia University (USA) and at the University of Bremen (Germany), before returning to Italy in 2021. I have led my own research group since March 2014.
+  it: Dopo il dottorato ho lavorato all'estero per dieci anni, alla Columbia University (USA) e all'Università di Brema (Germania), prima di rientrare in Italia nel 2021. Dal marzo 2014 guido un mio gruppo di ricerca.
 
 entries:
 
   - title: Università Ca' Foscari Venezia
+    id: full-professor
     subtitle:
       en: Full Professor
       it: Professore Ordinario
     when: 2024-11 to present
     text:
-      en: As a Full Professor, my responsibilities encompass teaching, research, and faculty administration, steering decisions on the Department and University strategy.
-      it: Nel ruolo di Professore Ordinario, le mie responsabilità includono insegnamento, ricerca e amministrazione accademica.
+      en: Teaching, research and academic administration in the Department of Environmental Sciences, Informatics and Statistics (DAIS).
+      it: Didattica, ricerca e amministrazione accademica nel Dipartimento di Scienze Ambientali, Informatica e Statistica (DAIS).
     short: work
 
   - title: Università Ca' Foscari Venezia
@@ -32,8 +33,8 @@ entries:
       it: Professore Associato
     when: 2021-11 to 2024-11
     text:
-      en: My position As Associate Professor at Ca' Foscari was made through a direct appointment following a positive evaluation by the Italian Ministry for University and Research (prot. n. 11888, 4.09.2021), pursuant to Article 1, Paragraph 9 of Law n. 230/2005.
-      it: La mia nomina a Professore Associato a Ca' Foscari è avvenuta tramite un incarico diretto in seguito alla valutazione positiva del Ministero dell'Università e della Ricerca (prot. n. 11888 del 4.09.2021), ai sensi dell'articolo 1, comma 9 della Legge n. 230/2005.
+      en: Direct appointment after a positive evaluation by the Italian Ministry for University and Research (Law 230/2005, art. 1 c. 9).
+      it: Chiamata diretta dopo valutazione positiva del Ministero dell'Università e della Ricerca (L. 230/2005, art. 1 c. 9).
     short: work
 
   - title: Universität Bremen
@@ -42,15 +43,15 @@ entries:
       it: Professore
     when: 2020-04 to 2021-10
     text:
-      en: Alongside my role as a *"Research group leader"*, I was granted the title of *"Professor"* in accordance with Article 17 of the Higher Education Act of the State of Bremen.
-      it: Oltre alla mia posizione di *"Independent Researcher"*, mi è stato conferito il titolo di *"Professor"* in conformità con l'articolo 17 della Legge sull'Istruzione Superiore dello Stato di Brema.
+      en: Title of *"Professor"* conferred alongside my group leader position (Bremen Higher Education Act, art. 17).
+      it: Titolo di *"Professor"* conferito in aggiunta alla posizione di group leader (Legge sull'istruzione superiore di Brema, art. 17).
 
   - title: Universität Bremen
     subtitle: Research group leader
     when: 2019-03 to 2021-10
     text:
-      en: As a tenured *Research group leader* at MARUM (Center for Marine Environmental Sciences), affiliated with the University of Bremen, I led the research group *"Sea Level and Coastal Changes"*. My duties included spearheading research initiatives and teaching at the University of Bremen, with a primary focus on advancing research in coastal geosciences.
-      it: Come *"research group leader"* di ruolo presso il MARUM (Center for Marine Environmental Sciences) dell'Università di Brema, ho guidato il gruppo di ricerca *"Sea Level and Coastal Changes"*. Le mie responsabilità includevano la direzione di programmi di ricerca e l'adempimento degli obblighi di insegnamento presso l'Università, con un focus primario sulla ricerca.
+      en: Tenured group leader at MARUM, University of Bremen. I led the *"Sea Level and Coastal Changes"* group and taught at the University.
+      it: Group leader a tempo indeterminato al MARUM, Università di Brema. Ho guidato il gruppo *"Sea Level and Coastal Changes"* e insegnato all'Università.
     short: work
 
   - title:
@@ -61,8 +62,8 @@ entries:
       it: Young group leader
     when: 2014-03 to 2019-02
     text:
-      en: As a tenure-track *"Young Research Group Leader"* at MARUM (Center for Marine Environmental Sciences) and the Leibniz Centre for Tropical Marine Research (ZMT), I founded and led the research group *"Sea Level and Coastal Changes".* My role involved establishing leadership in the field, spearheading research initiatives, managing grants and securing funding. I also engaged in teaching activities at the University of Bremen.
-      it: Come *"Young Research Group Leader"* (posizione tenure-track) presso il MARUM (Center for Marine Environmental Sciences) e il Leibniz Center for Tropical Marine Research (ZMT), ho fondato e diretto il gruppo di ricerca *"Sea Level and Coastal Changes"*. Il mio ruolo comprendeva la guida di progetti di ricerca, la gestione di fondi e la richiesta di finanziamenti. Ho inoltre partecipato alle attività didattiche dell'Università di Brema.
+      en: Tenure-track position at MARUM and the Leibniz Centre for Tropical Marine Research (ZMT). I founded the *"Sea Level and Coastal Changes"* group, raised its funding and taught at the University of Bremen.
+      it: Posizione tenure-track al MARUM e al Leibniz Centre for Tropical Marine Research (ZMT). Ho fondato il gruppo *"Sea Level and Coastal Changes"*, ne ho ottenuto i finanziamenti e ho insegnato all'Università di Brema.
     short: work
 
   - title: Columbia University
@@ -71,6 +72,6 @@ entries:
       it: Ricercatore Post-Dottorato
     when: 2012-02 to 2014-02
     text:
-      en: As a postdoctoral researcher at the Lamont-Doherty Earth Observatory of Columbia University, I conducted research within the project *"PLIOcene MAXimum sea level (PLIOMAX)"* funded by the US National Science Foundation. I worked under the guidance of Prof. Maureen E. Raymo.
-      it: Come *"postdoctoral researcher"* presso il Lamont-Doherty Earth Observatory della Columbia University, ho svolto ricerche nell'ambito del progetto finanziato dalla US National Science Foundation *"PLIOcene MAXimum sea level (PLIOMAX)"*, sotto la guida della Prof.ssa Maureen E. Raymo.
+      en: Lamont-Doherty Earth Observatory, NSF project *"PLIOcene MAXimum sea level (PLIOMAX)"*, with Prof. Maureen E. Raymo.
+      it: Lamont-Doherty Earth Observatory, progetto NSF *"PLIOcene MAXimum sea level (PLIOMAX)"*, con la Prof.ssa Maureen E. Raymo.
     short: work

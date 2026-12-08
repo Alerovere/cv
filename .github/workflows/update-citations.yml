@@ -1,4 +1,6 @@
-# Monthly: fetch citations (Scopus + Google Scholar), rebuild the CV PDFs, commit the result.
+# Monthly: fetch citations (Scopus + OpenAlex + Google Scholar), add new Scopus publications
+# and new Zenodo datasets (by ORCID, no key needed) to publications.bib, rebuild the long CV PDFs,
+# commit the result.
 # Secrets (Settings > Secrets and variables > Actions): SCOPUS_API_KEY (required for Scopus),
 # SCOPUS_INSTTOKEN and SERPAPI_KEY (optional).
 name: Update citations
@@ -29,10 +31,24 @@ jobs:
           pip install pyyaml
           python3 tools/citations.py
 
+      - name: Add new publications from Scopus
+        env:
+          SCOPUS_API_KEY: ${{ secrets.SCOPUS_API_KEY }}
+          SCOPUS_INSTTOKEN: ${{ secrets.SCOPUS_INSTTOKEN }}
+        run: |
+          python3 tools/scopus_new_pubs.py
+          if [ -f build/new-publications.md ]; then cat build/new-publications.md >> "$GITHUB_STEP_SUMMARY"; fi
+
+      - name: Add new datasets from Zenodo
+        run: |
+          python3 tools/zenodo_new_datasets.py
+          if [ -f build/new-datasets.md ]; then cat build/new-datasets.md >> "$GITHUB_STEP_SUMMARY"; fi
+
       - name: Stop if nothing changed
         id: diff
         run: |
-          if git diff --quiet -- content/citations.yaml; then echo "changed=no" >> "$GITHUB_OUTPUT"; else echo "changed=yes" >> "$GITHUB_OUTPUT"; fi
+          if git diff --quiet -- content/citations.yaml content/publications.bib; then echo "changed=no" >> "$GITHUB_OUTPUT"; else echo "changed=yes" >> "$GITHUB_OUTPUT"; fi
+          if git diff --quiet -- content/publications.bib; then echo "pubs=no" >> "$GITHUB_OUTPUT"; else echo "pubs=yes" >> "$GITHUB_OUTPUT"; fi
 
       - name: Install LaTeX
         if: steps.diff.outputs.changed == 'yes'
@@ -41,7 +57,7 @@ jobs:
           sudo apt-get install -y --no-install-recommends latexmk biber texlive-latex-extra texlive-fonts-recommended texlive-fonts-extra \
             texlive-bibtex-extra texlive-lang-italian texlive-lang-greek fonts-font-awesome
 
-      - name: Build PDFs (only the long CVs show citations)
+      - name: Build PDFs (the long CVs show citations and the full publication list)
         if: steps.diff.outputs.changed == 'yes'
         run: ./cv build long-en long-it
 
@@ -54,6 +70,10 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add content/citations.yaml output/Resume_full_ENG.pdf output/Resume_full_ITA.pdf
-          git commit -m "Update citations ($(date +%Y-%m))"
+          git add content/citations.yaml content/publications.bib output/Resume_full_ENG.pdf output/Resume_full_ITA.pdf ../docs
+          if [ "${{ steps.diff.outputs.pubs }}" = "yes" ]; then
+            git commit -m "Update citations and add new publications/datasets ($(date +%Y-%m))" -m "$(cat build/new-publications.md build/new-datasets.md 2>/dev/null)"
+          else
+            git commit -m "Update citations ($(date +%Y-%m))"
+          fi
           git push

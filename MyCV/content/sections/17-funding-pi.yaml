@@ -11,8 +11,8 @@ title:
   it: Finanziamenti per la Ricerca come PI
 new_page: true
 intro:
-  en: As Principal Investigator (PI), I have successfully led several research projects, securing a total of **~4.25 million €** in funding. My responsibilities as PI typically include writing grant applications, managing budgets, overseeing project management, and personnel hiring. All projects listed here were awarded following rigorous peer-review evaluations by expert panels.
-  it: Come Principal Investigator (PI), ho guidato con successo diversi progetti di ricerca, ottenendo finanziamenti per un totale di **~4,25 milioni di €**. Le mie responsabilità come PI includono tipicamente la stesura delle domande di finanziamento, la gestione dei budget, la supervisione della gestione dei progetti, l'assunzione e il coordinamento del personale. Tutti i progetti elencati sono stati assegnati seguendo valutazioni peer-review da parte di panel di esperti.
+  en: As Principal Investigator (PI) I have raised **~4.8 million €**, writing the proposals and managing budgets, projects and staff.
+  it: Come Principal Investigator (PI) ho ottenuto **~4,8 milioni di €**, curando proposte, budget, progetti e personale.
 
 entries:
 
@@ -23,6 +23,13 @@ entries:
       en: '**Amount: 150 Thousand €.** European Research Council (ERC) Proof of Concept Grant for the project "Multi-model Approach for Runup and INundation Analysis" (MARINA, grant 101334860), hosted by Università Ca'' Foscari Venezia.'
       it: '**Totale: 150 Mila €.** Finanziamento ERC Proof of Concept del Consiglio Europeo della Ricerca per il progetto "Multi-model Approach for Runup and INundation Analysis" (MARINA, grant 101334860), presso l''Università Ca'' Foscari Venezia.'
     id: marina
+
+  - title: Horizon Europe
+    subtitle: SeaStrong
+    when: 2026-09 to 2031-02
+    text:
+      en: '**Amount (Ca'' Foscari share): ~399 Thousand €.** Horizon Europe Research and Innovation Action "Stronger Together: The Role of Connectivity in Safeguarding Functioning Coastal Ecosystems under Global Change" (SeaStrong, grant 101286483; total EU contribution ~6 Million €), coordinated by the University of Bremen. Role: Work Package leader.'
+      it: '**Totale (quota Ca'' Foscari): ~399 Mila €.** Research and Innovation Action Horizon Europe "Stronger Together: The Role of Connectivity in Safeguarding Functioning Coastal Ecosystems under Global Change" (SeaStrong, grant 101286483; contributo UE complessivo ~6 Milioni €), coordinato dall''Università di Brema. Ruolo: Work Package leader.'
 
   - title: ERC Starting Grant
     subtitle: WARMCOASTS
@@ -36,15 +43,15 @@ entries:
     subtitle: Frozen in time
     when: 2022 to 2024
     text:
-      en: '**Amount: ~324 Thousand €.** Grant from the German Science Foundation (DFG) under the Priority Programme "Tropical climate variability and coral reefs", for the project "Frozen in time: ecology of paleo reefs". Initially awarded as PI, I transferred this project to a co-PI due to administrative reasons related to grant portability restrictions to non-German universities. I am now serving as co-PI. The amount indicated includes indirect costs.'
-      it: '**Totale: ~324 Mila €.** Grant della German Science Foundation (DFG) all''interno del Priority Programme "Tropical climate variability and coral reefs" per il progetto: "Frozen in Time: Ecology of paleo reefs". Inizialmente assegnato come PI, ho trasferito il progetto a un co-PI per motivi amministrativi legati alla non trasferibilità del finanziamento verso università non tedesche. Ora sono elencato come co-PI. La somma indicata include gli overheads.'
+      en: '**Amount: ~324 Thousand €.** DFG Priority Programme "Tropical climate variability and coral reefs", project "Frozen in time: ecology of paleo reefs". Awarded to me as PI; I became co-PI because the grant could not move to a non-German university. Includes indirect costs.'
+      it: '**Totale: ~324 Mila €.** DFG Priority Programme "Tropical climate variability and coral reefs", progetto "Frozen in Time: Ecology of paleo reefs". Assegnato come PI; sono passato a co-PI perché il finanziamento non era trasferibile a un''università non tedesca. Include gli overheads.'
 
   - title: Excellence Initiative
     subtitle: SLCC Group Core Funding
     when: 2014 to 2019
     text:
-      en: '**Amount: ~1 Million €.** Funding awarded by the University of Bremen in the framework of the Excellence Initiative, funded by the German Science Foundation (DFG) for establishing the research group "Sea Level and Coastal Changes". The total amount includes the salary of the PI.'
-      it: '**Totale: ~1 Milione €.** Finanziamento concesso dall''Università di Brema nell''ambito della Excellence Initiative, finanziata dalla German Science Foundation (DFG) per l''avvio del gruppo di ricerca "Sea Level and Coastal Changes". La somma indicata include il salario del PI.'
+      en: '**Amount: ~1 Million €.** University of Bremen, Excellence Initiative (DFG), to set up the research group "Sea Level and Coastal Changes". Includes the PI''s salary.'
+      it: '**Totale: ~1 Milione €.** Università di Brema, Excellence Initiative (DFG), per avviare il gruppo di ricerca "Sea Level and Coastal Changes". Include il salario del PI.'
 
   - title: Leibniz ZMT
     subtitle: SLCC Group Core Funding
@@ -64,8 +71,8 @@ entries:
     subtitle: RECORDER Theme 2
     when: 2019 to 2021
     text:
-      en: '**Amount: ~171 Thousand €.** Grant by the German Science Foundation (DFG) grant within the project "MARUM Excellence Cluster". Funding for the topic "RECORDER Theme 2, Feedbacks in the Earth System". Within this large project, I received funding for one Ph.D. student''s work within the broader MARUM Cluster of Excellence.'
-      it: '**Totale: ~171 Mila €.** Grant della German Science Foundation (DFG) nel contesto del progetto "MARUM Excellence Cluster". Il finanziamento é stato concesso per il topic "RECORDER Theme 2, Feedbacks in the Earth System". Come collaboratore, ho ricevuto il finanziamento per il lavoro di un dottorando inquadrato nel contesto più ampio del MARUM Cluster of Excellence.'
+      en: '**Amount: ~171 Thousand €.** DFG, MARUM Cluster of Excellence, topic "RECORDER Theme 2, Feedbacks in the Earth System": funding for one Ph.D. student.'
+      it: '**Totale: ~171 Mila €.** DFG, MARUM Cluster of Excellence, topic "RECORDER Theme 2, Feedbacks in the Earth System": finanziamento per un dottorando.'
 
   - title: Leibniz ZMT
     subtitle: From Ground to Sky
@@ -80,5 +87,5 @@ entries:
       it: Progetti di consulenza e Ricerca e sviluppo
     when: 2010 to 2016
     text:
-      en: '**Amount: ~150 Thousand €.** Estimated total for research, development, and consulting projects I supervised while leading the university spinoff SeaMap srl. This total includes startup funds and excludes VAT. This amount includes the funding from the PO CRO European Social Fund, Regione Liguria “Human Capital” (Genova) for the project "MIRAMAR: Metodologie Innovative di Rilevamento e Analisi per monitoraggi Marini e costieri". Collaboration between the University of Genoa, SeaMap srl and DHI Italia.'
-      it: '**Totale: ~150 Mila €.** Stima dei progetti di ricerca, sviluppo e consulenza che ho supervisionato mentre guidavo lo spin-off universitario SeaMap srl. Questo importo include fondi di avvio ed esclude l''IVA. In questi progetti é incluso il progetto "MIRAMAR: Metodologie Innovative di Rilevamento e Analisi per monitoraggi Marini e costieri" finanziato dal PO CRO European Social Fund, Regione Liguria “Human Capital”, in collaborazione con Università degli Studi di Genova e DHI Italia.'
+      en: '**Amount: ~150 Thousand €.** Research, development and consulting projects I led at the spin-off SeaMap srl (startup funds included, VAT excluded), among them "MIRAMAR" (European Social Fund, Liguria Region) with the University of Genoa and DHI Italia.'
+      it: '**Totale: ~150 Mila €.** Progetti di ricerca, sviluppo e consulenza che ho guidato nello spin-off SeaMap srl (fondi di avvio inclusi, IVA esclusa), fra cui "MIRAMAR" (Fondo Sociale Europeo, Regione Liguria) con l''Università di Genova e DHI Italia.'
