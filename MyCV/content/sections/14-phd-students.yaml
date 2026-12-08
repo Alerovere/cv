@@ -11,10 +11,14 @@ title:
   it: Dottorati di ricerca
 compact: true   # smaller headings, tighter spacing
 intro:
-  en: I supervised {{count}} doctoral students until the completion of their thesis.
-  it: Ho supervisionato {{count}} studenti di dottorato fino al completamento del loro percorso.
+  en: I have supervised {{count}} doctoral students, one of whom is still working on the thesis.
+  it: Ho supervisionato {{count}} studenti di dottorato, uno dei quali sta ancora lavorando alla tesi.
 
 entries:
+
+  - title: Jacob T. Melly
+    subtitle: Università Ca' Foscari Venezia
+    when: 2023 to present
 
   - title: Karla Rubio Sandoval
     subtitle: Universität Bremen
