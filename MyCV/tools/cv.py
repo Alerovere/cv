@@ -298,11 +298,11 @@ def citations_block(lang):
     """Citations per year from content/citations.yaml (written by tools/citations.py)."""
     path = CONTENT / "citations.yaml"
     data = read_yaml(path) if path.exists() else {}
-    srcs = [(k, n) for k, n in (("scopus", "Scopus"), ("scholar", "Google Scholar")) if (data.get(k) or {}).get("by_year")]
+    srcs = [(k, n) for k, n in (("scopus", "Scopus"), ("scholar", "Google Scholar")) if (data.get(k) or {}).get("total")]
     if not srcs:
         return ""
     first = int(data.get("from_year") or 0)
-    yrs = sorted({int(y) for k, _ in srcs for y in data[k]["by_year"] if int(y) >= first})
+    yrs = sorted({int(y) for k, _ in srcs for y in (data[k].get("by_year") or {}) if int(y) >= first})
     upd = str(data.get("updated", ""))
     if lang == "en":
         head = "\\textbf{Citations} (%s, updated %s)" % (" and ".join(n for _, n in srcs), upd)
@@ -310,10 +310,11 @@ def citations_block(lang):
     else:
         head = "\\textbf{Citazioni} (%s, aggiornate al %s)" % (" e ".join(n for _, n in srcs), upd)
         tot, hix, yr = "Totale", "h-index", "Anno"
-    rows = ["%s & %s \\\\" % (yr, " & ".join("\\textbf{%s}" % n for _, n in srcs)), "\\hline"]
+    rows = ["%s & %s \\\\" % (yr if yrs else "", " & ".join("\\textbf{%s}" % n for _, n in srcs)), "\\hline"]
     for y in yrs:
-        rows.append("%d & %s \\\\" % (y, " & ".join(str(data[k]["by_year"].get(y, data[k]["by_year"].get(str(y), "--"))) for k, _ in srcs)))
-    rows.append("\\hline")
+        rows.append("%d & %s \\\\" % (y, " & ".join(str((data[k].get("by_year") or {}).get(y, (data[k].get("by_year") or {}).get(str(y), "--"))) for k, _ in srcs)))
+    if yrs:
+        rows.append("\\hline")
     rows.append("%s & %s \\\\" % (tot, " & ".join(str(data[k].get("total", "--")) for k, _ in srcs)))
     rows.append("%s & %s \\\\" % (hix, " & ".join(str(data[k].get("h_index", "--")) for k, _ in srcs)))
     return ("\\medskip\n\\begin{center}\n{\\normalfont %s}\\par\\smallskip\n{\\small\\normalfont\\begin{tabular}{l%s}\n%s\n\\end{tabular}}\n\\end{center}\n"

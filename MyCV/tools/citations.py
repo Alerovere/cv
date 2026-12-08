@@ -39,12 +39,12 @@ def scopus(author_id, key):
         return json.loads(get(base + urllib.parse.urlencode({"query": query, **kw}), h))["search-results"]
 
     # The author's documents: total citations and h-index from their cited-by counts.
-    cites, start = [], 0
+    cites, years, start = [], [], 0
     while True:
         r = search("AU-ID(%s)" % author_id, start=start, count=25, field="citedby-count,prism:coverDate")
         rows = [e for e in r.get("entry") or [] if "error" not in e]
         cites += [int(e.get("citedby-count") or 0) for e in rows]
-        years = [int(e["prism:coverDate"][:4]) for e in rows if e.get("prism:coverDate")]
+        years += [int(e["prism:coverDate"][:4]) for e in rows if e.get("prism:coverDate")]
         start += 25
         if not rows or start >= int(r["opensearch:totalResults"]):
             break
@@ -54,11 +54,14 @@ def scopus(author_id, key):
     hidx = sum(1 for i, c in enumerate(cites, 1) if c >= i)
     # Citations per year = Scopus documents published that year that cite the author.
     by_year, this_year = {}, datetime.date.today().year
-    first = int(search("AU-ID(%s)" % author_id, count=1, sort="pubyear", field="prism:coverDate")["entry"][0]["prism:coverDate"][:4])
+    first = min(years) if years else this_year - 15
     for y in range(first, this_year + 1):
         n = int(search("REFAUID(%s) AND PUBYEAR = %d" % (author_id, y), count=1, field="dc:identifier")["opensearch:totalResults"])
+        print("  Scopus %d: %d citing documents" % (y, n))
         if n:
             by_year[y] = n
+    if not by_year:
+        print("WARNING: Scopus returned no citing documents per year (REFAUID search may need institutional access).", file=sys.stderr)
     return {"total": sum(cites), "h_index": hidx, "documents": len(cites), "by_year": by_year}
 
 
