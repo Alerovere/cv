@@ -23,42 +23,184 @@ intro:
 # en/it = one-line description. Sites are numbered west to east automatically.
 map:
   themes:
-    sea-level:  {color: "#1f5f8b", en: Paleo sea levels, it: Livelli del mare passati}
-    storms:     {color: "#e08e2b", en: Paleo storms, it: Paleo-tempeste}
-    coastal:    {color: "#2a9d8f", en: Modern coastal change, it: Dinamiche costiere moderne}
-    reefs:      {color: "#e76f51", en: Coral reefs, it: Barriere coralline}
+    sea-level: {color: "#1f5f8b", en: Past sea levels & ice sheets, it: Livelli del mare passati e calotte}
+    extreme:   {color: "#e08e2b", en: Extreme events, it: Eventi estremi}
+    reefs:     {color: "#e76f51", en: Reefs & coastal ecosystems, it: Reef ed ecosistemi costieri}
+    coastal:   {color: "#2a9d8f", en: Changing coasts today, it: Coste che cambiano oggi}
+    mapping:   {color: "#7b5ea7", en: Coastal & seafloor mapping, it: Mappatura costiera e dei fondali}
+    geoarch:   {color: "#a0785a", en: Geoarchaeology & geoheritage, it: Geoarcheologia e geopatrimonio}
+  # Sites inside this box are drawn in an enlarged inset in the empty south-east Pacific.
+  inset:
+    en: Mediterranean
+    it: Mediterraneo
+    lon: [-6, 36]
+    lat: [33, 46.5]
   sites:
-    - {name: Moorea & Tahiti, lat: -17.6, lon: -149.6, region: oceania, themes: [coastal, reefs],
-       en: Modern coastal processes and reef ecology, it: Processi costieri ed ecologia dei reef}
-    - {name: {en: US East Coast, it: Costa est USA}, lat: 36.0, lon: -76.5, region: north-america, themes: [sea-level],
-       en: Pliocene and Pleistocene sea levels, it: Livello del mare nel Pliocene e Pleistocene}
-    - {name: Bahamas, lat: 25.0, lon: -76.3, region: north-america, themes: [storms],
-       en: Paleo storms, it: Paleo-tempeste}
-    - {name: "Aruba, Curaçao, Bonaire", lat: 12.2, lon: -69.0, region: south-america, themes: [sea-level, reefs],
-       en: Paleo sea levels and fossil reef ecology, it: Livello del mare passato e reef fossili}
-    - {name: Bermuda, lat: 32.3, lon: -64.8, region: north-america, themes: [sea-level],
-       en: Paleo sea levels, it: Livello del mare passato}
-    - {name: {en: Argentina, it: Argentina}, lat: -45.0, lon: -67.0, region: south-america, themes: [sea-level],
-       en: Paleo sea levels, it: Livello del mare passato}
-    - {name: {en: Brazil, it: Brasile}, lat: -22.9, lon: -42.0, region: south-america, themes: [sea-level],
-       en: Paleo sea levels, it: Livello del mare passato}
-    - {name: {en: Cape Verde, it: Capo Verde}, lat: 16.0, lon: -23.5, region: africa, themes: [storms],
-       en: Paleo storms, it: Paleo-tempeste}
-    - {name: Ghana, lat: 5.2, lon: -1.0, region: africa, themes: [coastal],
-       en: Modern coastal change, it: Cambiamenti costieri moderni}
-    - {name: {en: Germany, it: Germania}, lat: 54.3, lon: 8.8, region: europe, themes: [coastal],
-       en: Modern coastal change, it: Cambiamenti costieri moderni}
-    - {name: {en: Mediterranean, it: Mediterraneo}, lat: 39.5, lon: 14.0, region: europe, themes: [sea-level, coastal],
-       en: Paleo and modern coastal change, it: Cambiamenti costieri passati e moderni}
-    - {name: {en: South Africa, it: Sudafrica}, lat: -34.3, lon: 21.5, region: africa, themes: [sea-level],
-       en: Pliocene sea levels, it: Livello del mare nel Pliocene}
-    - {name: Madagascar, lat: -22.5, lon: 43.4, region: africa, themes: [sea-level],
-       en: Paleo sea levels, it: Livello del mare passato}
-    - {name: Seychelles, lat: -4.6, lon: 55.5, region: africa, themes: [sea-level],
-       en: Paleo sea levels, it: Livello del mare passato}
-    - {name: {en: Maldives, it: Maldive}, lat: 4.2, lon: 73.5, region: asia, themes: [reefs],
-       en: Underwater topography of coral reefs, it: Topografia sottomarina dei reef}
-    - {name: Indonesia, lat: -5.5, lon: 120.0, region: asia, themes: [sea-level],
-       en: Holocene sea levels, it: Livello del mare olocenico}
-    - {name: Fiji, lat: -17.8, lon: 178.0, region: oceania, themes: [coastal, reefs],
-       en: Modern coastal processes and reef ecology, it: Processi costieri ed ecologia dei reef}
+    - name: "Moorea & Tahiti"
+      lat: -17.6
+      lon: -149.6
+      region: oceania
+      themes: [coastal, reefs]
+      en: "Modern coastal processes and reef ecology"
+      it: "Processi costieri ed ecologia dei reef"
+    - name: "Florida"
+      lat: 29.7
+      lon: -85.0
+      region: north-america
+      themes: [sea-level, extreme]
+      en: "Last Interglacial barriers and hurricanes"
+      it: "Barriere dell'Ultimo Interglaciale e uragani"
+    - name: "Belize"
+      lat: 17.2
+      lon: -88.0
+      region: north-america
+      themes: [reefs, coastal]
+      en: "Reef and coastal resilience (SEASTRONG)"
+      it: "Resilienza di reef e coste (SEASTRONG)"
+    - name: {en: "US East Coast", it: "Costa est USA"}
+      lat: 35.5
+      lon: -77.0
+      region: north-america
+      themes: [sea-level]
+      en: "Pliocene and Pleistocene shorelines"
+      it: "Linee di riva plioceniche e pleistoceniche"
+    - name: "Bahamas"
+      lat: 24.6
+      lon: -76.0
+      region: north-america
+      themes: [sea-level, extreme]
+      en: "Last Interglacial sea level and storms"
+      it: "Livello del mare e tempeste interglaciali"
+    - name: "Aruba, Curaçao, Bonaire"
+      lat: 12.2
+      lon: -69.0
+      region: south-america
+      themes: [sea-level, extreme, reefs]
+      en: "Fossil reefs, tidal notches, storm boulders"
+      it: "Reef fossili, solchi di marea, massi da tempesta"
+    - name: "Argentina"
+      lat: -45.0
+      lon: -66.5
+      region: south-america
+      themes: [sea-level]
+      en: "Patagonian sea levels, Pliocene to Holocene"
+      it: "Livelli del mare in Patagonia, dal Pliocene a oggi"
+    - name: "Bermuda"
+      lat: 32.3
+      lon: -64.8
+      region: north-america
+      themes: [sea-level]
+      en: "Paleo sea levels"
+      it: "Livello del mare passato"
+    - name: {en: "Brazil", it: "Brasile"}
+      lat: -22.9
+      lon: -42.0
+      region: south-america
+      themes: [sea-level]
+      en: "Paleo sea levels"
+      it: "Livello del mare passato"
+    - name: {en: "Azores", it: "Azzorre"}
+      lat: 37.0
+      lon: -25.1
+      region: europe
+      themes: [sea-level]
+      en: "Last Interglacial deposits and island uplift"
+      it: "Depositi interglaciali e sollevamento dell'isola"
+    - name: {en: "Cape Verde", it: "Capo Verde"}
+      lat: 16.7
+      lon: -22.9
+      region: africa
+      themes: [extreme, sea-level]
+      en: "Paleo storm waves and interglacial climate"
+      it: "Paleo-tempeste e clima interglaciale"
+    - name: "Ghana"
+      lat: 5.2
+      lon: -1.0
+      region: africa
+      themes: [coastal]
+      en: "Shoreline change and human impact"
+      it: "Evoluzione della costa e impatto umano"
+    - name: "Liguria"
+      lat: 44.1
+      lon: 8.3
+      region: europe
+      themes: [mapping, reefs, coastal, geoarch]
+      en: "Seafloor mapping, marine habitats, Balzi Rossi"
+      it: "Mappatura dei fondali, habitat marini, Balzi Rossi"
+    - name: {en: "Germany (Sylt)", it: "Germania (Sylt)"}
+      lat: 54.9
+      lon: 8.4
+      region: europe
+      themes: [coastal]
+      en: "Modern coastal change"
+      it: "Cambiamenti costieri moderni"
+    - name: {en: "Sardinia & Bonifacio", it: "Sardegna e Bocche di Bonifacio"}
+      lat: 40.6
+      lon: 9.4
+      region: europe
+      themes: [sea-level, reefs]
+      en: "Holocene sea levels, notches, marine parks"
+      it: "Livello del mare olocenico, solchi, aree marine"
+    - name: {en: "Adriatic (Croatia)", it: "Adriatico (Croazia)"}
+      lat: 44.8
+      lon: 14.3
+      region: europe
+      themes: [sea-level]
+      en: "Holocene coastal submersions"
+      it: "Sommersioni costiere oloceniche"
+    - name: {en: "Sicily", it: "Sicilia"}
+      lat: 37.2
+      lon: 15.1
+      region: europe
+      themes: [extreme, geoarch]
+      en: "Tsunami and storm boulders, geoarchaeology"
+      it: "Massi da tsunami e tempeste, geoarcheologia"
+    - name: {en: "South Africa", it: "Sudafrica"}
+      lat: -34.3
+      lon: 21.5
+      region: africa
+      themes: [sea-level]
+      en: "Pliocene sea levels"
+      it: "Livello del mare nel Pliocene"
+    - name: {en: "Aegean (Lesvos, Milos)", it: "Egeo (Lesbo, Milos)"}
+      lat: 38.0
+      lon: 25.5
+      region: europe
+      themes: [sea-level, extreme, mapping]
+      en: "Uplifted shorelines, boulders, drone surveys"
+      it: "Linee di riva sollevate, massi, rilievi da drone"
+    - name: "Madagascar"
+      lat: -22.5
+      lon: 43.4
+      region: africa
+      themes: [sea-level]
+      en: "Last Interglacial fossil reefs"
+      it: "Reef fossili dell'Ultimo Interglaciale"
+    - name: "Seychelles"
+      lat: -4.6
+      lon: 55.5
+      region: africa
+      themes: [sea-level, reefs]
+      en: "Paleo sea levels and reef resilience"
+      it: "Livelli del mare passati e resilienza dei reef"
+    - name: {en: "Maldives", it: "Maldive"}
+      lat: 4.2
+      lon: 73.5
+      region: asia
+      themes: [reefs, mapping]
+      en: "Reef recovery and submerged terraces"
+      it: "Recupero dei reef e terrazzi sommersi"
+    - name: "Indonesia"
+      lat: -5.5
+      lon: 119.5
+      region: asia
+      themes: [sea-level, reefs]
+      en: "Holocene sea levels and fossil corals"
+      it: "Livello del mare olocenico e coralli fossili"
+    - name: "Fiji"
+      lat: -17.8
+      lon: 178.0
+      region: oceania
+      themes: [coastal, reefs]
+      en: "Reef and coastal resilience (SEASTRONG)"
+      it: "Resilienza di reef e coste (SEASTRONG)"

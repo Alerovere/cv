@@ -16,20 +16,18 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 from matplotlib import font_manager  # noqa: E402
-from matplotlib.patches import Circle, Wedge  # noqa: E402
+from matplotlib.patches import Circle, Rectangle, Wedge  # noqa: E402
 import numpy as np  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 INK, MUTED, LAND, RULE = "#2b2b2b", "#7a7a7a", "#d8d4cc", "#c9c4ba"
 ACCENT = "#5c1f0a"  # close to the CV's Sepia headings
-LAT_MIN, LAT_MAX, LON_MIN, LON_MAX = -57, 75, -180, 180
+LAT_MIN, LAT_MAX, LON_MIN, LON_MAX = -58, 75, -180, 180
 STEP = 1.6  # degrees between map dots
 
 WORDS = {
-    "en": {"regions": "field regions", "continents": "continents", "themes": "research themes",
-           "led": "expeditions led", "fieldwork": "Fieldwork sites"},
-    "it": {"regions": "aree di studio", "continents": "continenti", "themes": "temi di ricerca",
-           "led": "spedizioni guidate", "fieldwork": "Siti di lavoro di campo"},
+    "en": {"regions": "field regions", "continents": "continents", "themes": "research themes"},
+    "it": {"regions": "aree di studio", "continents": "continenti", "themes": "temi di ricerca"},
 }
 
 
@@ -58,9 +56,9 @@ def land_polygons(geojson):
     return paths
 
 
-def dot_grid(paths):
-    lons = np.arange(LON_MIN + STEP / 2, LON_MAX, STEP)
-    lats = np.arange(LAT_MIN + STEP / 2, LAT_MAX, STEP)
+def dot_grid(paths, lon0, lon1, lat0, lat1, step):
+    lons = np.arange(lon0 + step / 2, lon1, step)
+    lats = np.arange(lat0 + step / 2, lat1, step)
     xx, yy = np.meshgrid(lons, lats)
     pts = np.column_stack([xx.ravel(), yy.ravel()])
     inside = np.zeros(len(pts), bool)
@@ -88,16 +86,34 @@ def disc(ax, x, y, r, colors, number, size, transform, z=5, halo=False):
                 fontweight="bold", transform=transform, zorder=z + 1)
 
 
-def draw(data, lang, dots, out):
+def fit(fig, txt, room):
+    """Shrink a label until it fits in `room` inches (keeps long Italian text inside its column)."""
+    renderer = fig.canvas.get_renderer()
+    while txt.get_window_extent(renderer).width / fig.dpi > room and txt.get_fontsize() > 4.8:
+        txt.set_fontsize(txt.get_fontsize() - 0.1)
+
+
+def inside(site, box):
+    return bool(box) and box["lon"][0] <= site["lon"] <= box["lon"][1] and box["lat"][0] <= site["lat"] <= box["lat"][1]
+
+
+def dotted_land(ax, dots, size):
+    ax.scatter(dots[:, 0], dots[:, 1], s=size, color=LAND, lw=0, zorder=1)
+
+
+def draw(data, lang, paths, out):
     W = WORDS[lang]
-    themes, sites = data["themes"], sorted(data["sites"], key=lambda s: s["lon"])
+    themes, box = data["themes"], data.get("inset")
+    sites = sorted(data["sites"], key=lambda s: s["lon"])
+    colors = lambda s: [themes[t]["color"] for t in s["themes"]]  # noqa: E731
     width = 6.3
-    map_w = width
-    map_h = map_w * (LAT_MAX - LAT_MIN) / (LON_MAX - LON_MIN + 8)
-    stat_h, chip_h, gap = 0.72, 0.36, 0.12
+    map_h = width * (LAT_MAX - LAT_MIN) / (LON_MAX - LON_MIN + 14)
+    stat_h, gap = 0.72, 0.12
     cols = 3
     per = -(-len(sites) // cols)
-    row = 0.31
+    legend_rows = -(-len(themes) // cols)
+    chip_h = 0.2 * legend_rows + 0.16
+    row = 0.29
     list_h = per * row + 0.14
     height = stat_h + gap + map_h + gap + chip_h + list_h
     fig = plt.figure(figsize=(width, height))
@@ -106,10 +122,8 @@ def draw(data, lang, dots, out):
     ytop = height
 
     # ---- headline numbers
-    stats = [(len(sites), W["regions"]), (len({s["region"] for s in sites}), W["continents"]),
-             (len(themes), W["themes"])]
-    if all(s.get("expeditions") for s in sites):  # shown only once every site has its count
-        stats.append((sum(int(s["expeditions"]) for s in sites), W["led"]))
+    stats = [(len(themes), W["themes"]), (len({s["region"] for s in sites}), W["continents"]),
+             (len(sites), W["regions"])]
     for i, (num, label) in enumerate(stats):
         cx = width * (i + 0.5) / len(stats)
         ax0.text(cx, ytop - 0.30, str(num), ha="center", va="center", fontsize=24, fontweight="light",
@@ -126,44 +140,61 @@ def draw(data, lang, dots, out):
     ax.set_xlim(LON_MIN - 7, LON_MAX + 7); ax.set_ylim(LAT_MIN, LAT_MAX); ax.set_aspect("equal"); ax.axis("off")
     for lat, ls in [(0, (0, (4, 3))), (23.44, (0, (1, 2.5))), (-23.44, (0, (1, 2.5)))]:
         ax.plot([LON_MIN, LON_MAX], [lat, lat], color=RULE, lw=0.5, ls=ls, zorder=0)
-    ax.scatter(dots[:, 0], dots[:, 1], s=2.1, color=LAND, lw=0, zorder=1)
+    dotted_land(ax, dot_grid(paths, LON_MIN, LON_MAX, LAT_MIN, LAT_MAX, STEP), 2.1)
     for i, s in enumerate(sites, 1):
-        disc(ax, s["lon"], s["lat"], 3.7, [themes[t]["color"] for t in s["themes"]], i, 6.2, ax.transData,
-             halo=True)
+        if not inside(s, box):
+            disc(ax, s["lon"], s["lat"], 3.7, colors(s), i, 6.2, ax.transData, halo=True)
 
-    # ---- theme legend with counts, spread evenly across the width
-    y_chip = y_map - gap - chip_h / 2
-    items = []
-    for key, t in themes.items():
+    # ---- enlarged inset (e.g. the Mediterranean) in the empty south-east Pacific
+    if box and any(inside(s, box) for s in sites):
+        (x0, x1), (y0, y1) = box["lon"], box["lat"]
+        ax.add_patch(Rectangle((x0, y0), x1 - x0, y1 - y0, fill=False, ec=ACCENT, lw=0.7, zorder=3))
+        left, w_deg = -178, 88  # free ocean between the date line and South America
+        h_deg = w_deg * (y1 - y0) / (x1 - x0)
+        top = -26
+        bottom = top - h_deg
+        ins = ax.inset_axes([left, bottom, w_deg, top - bottom], transform=ax.transData)
+        ins.set_xlim(x0, x1); ins.set_ylim(y0, y1); ins.set_aspect("equal")
+        ins.set_xticks([]); ins.set_yticks([])
+        for sp in ins.spines.values():
+            sp.set_color(ACCENT); sp.set_linewidth(0.7)
+        dotted_land(ins, dot_grid(paths, x0, x1, y0, y1, 0.55), 1.3)
+        ins.text(x0 + 0.5, y0 + 0.6, pick(box, lang).upper(), ha="left", va="bottom", fontsize=5.8,
+                 color=ACCENT, fontweight="semibold")
+        r = 3.7 * (x1 - x0) / w_deg  # same printed size as on the world map
+        for i, s in enumerate(sites, 1):
+            if inside(s, box):
+                disc(ins, s["lon"], s["lat"], r, colors(s), i, 6.2, ins.transData, halo=True)
+        ax.plot([x0, left + w_deg], [y0, top], color=ACCENT, lw=0.5, ls=(0, (2, 2)), zorder=2)
+
+    # ---- theme legend with counts, on a grid aligned with the list below
+    colw = width / cols
+    y_leg = y_map - gap - 0.12
+    for k, (key, t) in enumerate(themes.items()):
+        c, r = k % cols, k // cols
+        x, y = c * colw + 0.08, y_leg - r * 0.2
         count = sum(key in s["themes"] for s in sites)
-        lab = ax0.text(0, y_chip, pick(t, lang), ha="left", va="center_baseline", fontsize=7.4,
+        disc(ax0, x, y, 0.06, [t["color"]], None, 0, inch)
+        lab = ax0.text(x + 0.14, y, pick(t, lang), ha="left", va="center_baseline", fontsize=7.2,
                        color=INK, fontweight="semibold", transform=inch)
-        cnt = ax0.text(0, y_chip, str(count), ha="left", va="center_baseline", fontsize=7.4,
-                       color=MUTED, transform=inch)
-        items.append((t, lab, cnt))
-    fig.canvas.draw()
-    w = lambda txt: txt.get_window_extent().width / fig.dpi  # noqa: E731
-    widths = [0.15 + w(lab) + 0.05 + w(cnt) for _, lab, cnt in items]
-    spare = (width - 0.02 - sum(widths)) / max(len(items) - 1, 1)
-    x = 0.01
-    for (t, lab, cnt), iw in zip(items, widths):
-        disc(ax0, x + 0.06, y_chip, 0.06, [t["color"]], None, 0, inch)
-        lab.set_x(x + 0.15)
-        cnt.set_x(x + 0.15 + w(lab) + 0.05)
-        x += iw + spare
-    ax0.plot([0, width], [y_chip - chip_h / 2 + 0.02] * 2, color=RULE, lw=0.6, transform=inch)
+        fig.canvas.draw()
+        bb = lab.get_window_extent().transformed(inch.inverted())
+        ax0.text(bb.x1 + 0.05, y, str(count), ha="left", va="center_baseline", fontsize=7.2, color=MUTED,
+                 transform=inch)
+    y_rule = y_map - gap - chip_h + 0.02
+    ax0.plot([0, width], [y_rule] * 2, color=RULE, lw=0.6, transform=inch)
 
     # ---- numbered list
-    y0 = y_chip - chip_h / 2 - 0.05
-    colw = width / cols
+    y0 = y_rule - 0.07
     for i, s in enumerate(sites):
         c, r = divmod(i, per)
         x, y = c * colw + 0.08, y0 - (r + 0.5) * row
-        disc(ax0, x, y, 0.075, [themes[t]["color"] for t in s["themes"]], i + 1, 5.6, inch)
-        ax0.text(x + 0.14, y + 0.055, pick(s["name"], lang), ha="left", va="center", fontsize=7.3,
-                 fontweight="semibold", color=INK, transform=inch)
-        ax0.text(x + 0.14, y - 0.065, pick(s, lang), ha="left", va="center", fontsize=6.4, color=MUTED,
-                 transform=inch)
+        disc(ax0, x, y, 0.075, colors(s), i + 1, 5.6, inch)
+        room = colw - 0.24
+        fit(fig, ax0.text(x + 0.14, y + 0.052, pick(s["name"], lang), ha="left", va="center", fontsize=7.2,
+                          fontweight="semibold", color=INK, transform=inch), room)
+        fit(fig, ax0.text(x + 0.14, y - 0.062, pick(s, lang), ha="left", va="center", fontsize=6.3,
+                          color=MUTED, transform=inch), room)
     fig.savefig(out, facecolor="white")
     plt.close(fig)
 
@@ -171,9 +202,9 @@ def draw(data, lang, dots, out):
 def render(data, layout, outputs):
     """data: the section's `map:` block; outputs: {lang: file name in layout/}."""
     set_font()
-    dots = dot_grid(land_polygons(Path(layout) / "land-110m.geojson"))
+    paths = land_polygons(Path(layout) / "land-110m.geojson")
     for lang, name in outputs.items():
-        draw(data, lang, dots, Path(layout) / name)
+        draw(data, lang, paths, Path(layout) / name)
         print("Research map written: layout/" + name)
 
 

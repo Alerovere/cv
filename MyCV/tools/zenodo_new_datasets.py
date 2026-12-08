@@ -85,7 +85,7 @@ def build_entry(rec, used_keys):
 
 
 def render(key, fields, today, rec):
-    note = "%% Added automatically from Zenodo on %s (%s). Check it, and add mentees = {Surname} if needed.\n" % (
+    note = "%% Added automatically from Zenodo on %s (%s). Check it.\n" % (
         today, rec["metadata"].get("resource_type", {}).get("title", "?"))
     rows = ["@dataset{%s," % key] + ["  %s = {%s}," % (k, v) for k, v in fields.items()] + ["}"]
     return note + "\n".join(rows) + "\n"
