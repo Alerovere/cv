@@ -34,9 +34,10 @@ PAGES = [
     ("publications.html", "Publications", "Publications", ["publication-stats", "publications"]),
     ("group.html", "Group", "Group &amp; mentoring", ["postdocs", "phd-students", "research-assistants", "theses"]),
     ("teaching.html", "Teaching", "Teaching", ["teaching"]),
+    ("media.html", "Media", "In the media", ["media"]),
     ("cv.html", "CV", "Curriculum vitae", None),  # None = every section not used elsewhere
 ]
-HIDDEN = {"profile", "outreach", "media"}  # profile: shown on the home page in its own way; outreach and media: not on the site
+HIDDEN = {"profile", "outreach"}  # profile: shown on the home page in its own way; outreach: not on the site
 
 PUB_LABEL = {"journal": "Journal article", "other": "Peer-reviewed article", "book": "Book / chapter",
              "proceedings": "Proceedings", "dataset": "Dataset", "presentation": "Presentation"}
@@ -129,7 +130,7 @@ def author_html(author, bold, under):
 
 # --------------------------------------------------------------------------- page frame
 
-CSS_VERSION = "4"
+CSS_VERSION = "5"
 
 
 def frame(state, filename, title, body, description=""):
@@ -282,6 +283,8 @@ def render_section(sec, state, heading=True):
         return publication_list(sec, state)
     if sec.get("map"):
         return research_map(sec, state)
+    if sec["_key"] == "media":
+        return render_media(sec, state)
     out = ['<section class="block" id="%s">' % slug(sec)]
     if heading:
         out.append("<h2>%s</h2>" % T(sec.get("title"), state))
@@ -292,6 +295,66 @@ def render_section(sec, state, heading=True):
         out.append('<div class="entries%s">%s</div>' % (" compact" if sec.get("compact") else "", render_entries(sec, state)))
     out.append("</section>")
     return "\n".join(out)
+
+
+# --------------------------------------------------------------------------- media coverage
+
+# Media items are written as  "Headline" (Outlet, Type, National|International).
+# Type -> (label, icon, css class). Unknown types fall back to "Press".
+MEDIA_TYPES = {
+    "press": ("Press", "newspaper", "m-press"),
+    "web press": ("Web", "globe", "m-web"),
+    "press agency": ("Press agency", "tower-broadcast", "m-agency"),
+    "television": ("TV", "tv", "m-tv"),
+    "tv": ("TV", "tv", "m-tv"),
+    "radio": ("Radio", "radio", "m-radio"),
+    "podcast": ("Podcast", "podcast", "m-radio"),
+}
+
+
+def media_item(item, state):
+    raw = cv.pick(item.get("text"), LANG).strip()
+    m = re.match(r'^(.*?)\s*\(([^()]*)\)\s*$', raw)
+    headline, meta = (m[1], m[2]) if m else (raw, "")
+    parts = [x.strip() for x in meta.split(",")] if meta else []
+    scope = parts.pop() if parts and parts[-1].lower() in ("national", "international", "local", "regional") else ""
+    kind = parts.pop() if len(parts) > 1 and parts[-1].lower() in MEDIA_TYPES else (parts.pop() if len(parts) > 1 else "press")
+    outlet = ", ".join(parts)
+    label, ic, cls = MEDIA_TYPES.get(kind.lower(), MEDIA_TYPES["press"])
+    headline = headline.strip().strip('"“”')
+    return {"year": cv.pick(item.get("label"), LANG), "headline": headline, "outlet": outlet, "label": label,
+            "icon": ic, "cls": cls, "scope": scope}
+
+
+def render_media(sec, state):
+    items = [media_item(it, state) for lst in sec.get("lists") or [] for it in lst.get("items") or []]
+    order = [v[0] for v in MEDIA_TYPES.values()]
+    kinds = sorted({(it["label"], it["cls"]) for it in items}, key=lambda k: order.index(k[0]) if k[0] in order else 99)
+    buttons = ['<button class="on" data-kind="all">All <span>%d</span></button>' % len(items)]
+    buttons += ['<button data-kind="%s">%s <span>%d</span></button>' % (html.escape(l), html.escape(l), sum(i["label"] == l for i in items)) for l, _ in kinds]
+    cards = []
+    for it in items:
+        scope = '<span class="scope">%s International</span>' % icon("earth-europe") if it["scope"].lower() == "international" else ""
+        cards.append('<article class="media-card %s" data-kind="%s"><div class="m-icon" title="%s">%s</div><div class="m-body">'
+                     '<div class="m-meta"><b>%s</b> · %s · %s</div><h3>%s</h3>%s</div></article>'
+                     % (it["cls"], html.escape(it["label"]), html.escape(it["label"]), icon(it["icon"]), html.escape(it["outlet"]),
+                        html.escape(it["label"]), html.escape(it["year"]), html.escape("“%s”" % it["headline"]), scope))
+    intl = sum(i["scope"].lower() == "international" for i in items)
+    return """<section class="block" id="{key}">
+<p class="intro">{intro}</p>
+<p class="pub-count">{n} reports, {intl} in international outlets.</p>
+<div class="pub-filter media-filter" role="group" aria-label="Type of media">{buttons}</div>
+<div class="media-grid">{cards}</div>
+</section>
+<script>
+(function () {{
+  var btns = document.querySelectorAll('.media-filter button'), cards = document.querySelectorAll('.media-card');
+  btns.forEach(function (b) {{ b.addEventListener('click', function () {{
+    btns.forEach(function (x) {{ x.classList.remove('on'); }}); b.classList.add('on');
+    cards.forEach(function (c) {{ c.hidden = b.dataset.kind !== 'all' && c.dataset.kind !== b.dataset.kind; }});
+  }}); }});
+}})();
+</script>""".format(key=slug(sec), intro=T(sec.get("intro"), state, sec), n=len(items), intl=intl, buttons="".join(buttons), cards="".join(cards))
 
 
 # --------------------------------------------------------------------------- research map (interactive)

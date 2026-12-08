@@ -172,6 +172,23 @@ ol.pubs { list-style: none; padding: 0; margin: 0; }
 .site-list b { color: var(--ink); font-weight: 600; }
 .site-list .num { display: inline-block; min-width: 1.6em; font-weight: 600; color: var(--sea-2); }
 
+/* media */
+.media-filter { margin: 0 0 22px; }
+.media-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
+.media-card { display: flex; gap: 14px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px; transition: transform .15s, box-shadow .15s; }
+.media-card:hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(15,76,92,.08); }
+.m-icon { flex: none; width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; font-size: 1.2rem; }
+.m-press .m-icon { background: #fbe6de; color: #b5462a; }
+.m-web .m-icon { background: var(--foam); color: var(--sea); }
+.m-agency .m-icon { background: #fdf0d9; color: #9a5b0d; }
+.m-tv .m-icon { background: #ece7f6; color: #5b4580; }
+.m-radio .m-icon { background: #e5f2e3; color: #2f6a2b; }
+.m-body { min-width: 0; }
+.m-meta { font-size: .8rem; color: var(--muted); }
+.m-meta b { color: var(--ink); font-weight: 600; }
+.media-card h3 { font-family: var(--serif); font-weight: 600; font-size: 1.02rem; line-height: 1.35; color: var(--ink); margin: 4px 0 6px; }
+.scope { display: inline-flex; align-items: center; gap: 5px; font-size: .72rem; font-weight: 600; color: var(--sea-2); background: var(--foam); border-radius: 999px; padding: 1px 8px; }
+
 /* downloads */
 .dls { display: flex; flex-wrap: wrap; gap: 12px; }
 .dl { display: flex; align-items: center; gap: 12px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 18px; text-decoration: none; color: var(--muted); }
