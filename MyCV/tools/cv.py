@@ -298,17 +298,17 @@ def citations_block(lang):
     """Citations per year from content/citations.yaml (written by tools/citations.py)."""
     path = CONTENT / "citations.yaml"
     data = read_yaml(path) if path.exists() else {}
-    srcs = [(k, n) for k, n in (("scopus", "Scopus"), ("scholar", "Google Scholar")) if (data.get(k) or {}).get("total")]
+    srcs = [(k, n) for k, n in (("scopus", "Scopus"), ("openalex", "OpenAlex"), ("scholar", "Google Scholar")) if (data.get(k) or {}).get("total")]
     if not srcs:
         return ""
     first = int(data.get("from_year") or 0)
     yrs = sorted({int(y) for k, _ in srcs for y in (data[k].get("by_year") or {}) if int(y) >= first})
     upd = str(data.get("updated", ""))
     if lang == "en":
-        head = "\\textbf{Citations} (%s, updated %s)" % (" and ".join(n for _, n in srcs), upd)
+        head = "\\textbf{Citations} (%s, updated %s)" % (", ".join(n for _, n in srcs), upd)
         tot, hix, yr = "Total", "h-index", "Year"
     else:
-        head = "\\textbf{Citazioni} (%s, aggiornate al %s)" % (" e ".join(n for _, n in srcs), upd)
+        head = "\\textbf{Citazioni} (%s, aggiornate al %s)" % (", ".join(n for _, n in srcs), upd)
         tot, hix, yr = "Totale", "h-index", "Anno"
     rows = ["%s & %s \\\\" % (yr if yrs else "", " & ".join("\\textbf{%s}" % n for _, n in srcs)), "\\hline"]
     for y in yrs:

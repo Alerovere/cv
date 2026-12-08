@@ -3,7 +3,8 @@
 
 Needs in content/profile.yaml:  scopus_id, scholar_id
 Needs in the environment:       SCOPUS_API_KEY   (free key from https://dev.elsevier.com)
-Optional:                       SERPAPI_KEY      (used for Google Scholar if the direct fetch is blocked)
+Citations per year come from OpenAlex (free, no key, found via the ORCID in profile.yaml).
+Google Scholar is tried without a key; it often blocks automatic requests.
 
 A source that fails keeps its previous numbers, so the CV never loses data.
 Run:  python3 tools/citations.py
@@ -81,11 +82,11 @@ def scholar_direct(user):
     return {"total": std[0], "h_index": std[2], "by_year": by_year}
 
 
-def scholar_serpapi(user, key):
-    d = json.loads(get("https://serpapi.com/search.json?engine=google_scholar_author&author_id=%s&hl=en&api_key=%s" % (user, key)))
-    cb = d["cited_by"]
-    tbl = {k: v["all"] for row in cb["table"] for k, v in row.items()}
-    return {"total": tbl["citations"], "h_index": tbl["h_index"], "by_year": {int(g["year"]): g["citations"] for g in cb["graph"]}}
+def openalex(orcid):
+    """OpenAlex (free, no key): totals and citations per year (OpenAlex keeps the last ~10 years)."""
+    d = json.loads(get("https://api.openalex.org/authors/orcid:%s" % orcid))
+    by_year = {int(x["year"]): int(x["cited_by_count"]) for x in d.get("counts_by_year") or [] if x.get("cited_by_count")}
+    return {"total": int(d["cited_by_count"]), "h_index": int((d.get("summary_stats") or {}).get("h_index") or 0), "by_year": by_year}
 
 
 def main():
@@ -101,20 +102,18 @@ def main():
             print("Scopus failed, keeping previous numbers:", e, file=sys.stderr)
     else:
         print("Scopus skipped (set scopus_id in profile.yaml and SCOPUS_API_KEY)", file=sys.stderr)
+    if prof.get("orcid"):
+        try:
+            new["openalex"] = openalex(prof["orcid"]); ok = True
+            print("OpenAlex: %(total)s citations, h-index %(h_index)s" % new["openalex"])
+        except Exception as e:
+            print("OpenAlex failed, keeping previous numbers:", e, file=sys.stderr)
     if gid:
         try:
             new["scholar"] = scholar_direct(gid); ok = True
-        except Exception as e:
-            print("Google Scholar direct fetch failed:", e, file=sys.stderr)
-            if os.environ.get("SERPAPI_KEY"):
-                try:
-                    new["scholar"] = scholar_serpapi(gid, os.environ["SERPAPI_KEY"]); ok = True
-                except Exception as e2:
-                    print("SerpApi failed, keeping previous numbers:", e2, file=sys.stderr)
-        if new.get("scholar"):
             print("Google Scholar: %(total)s citations, h-index %(h_index)s" % new["scholar"])
-    else:
-        print("Google Scholar skipped (set scholar_id in profile.yaml)", file=sys.stderr)
+        except Exception as e:
+            print("Google Scholar not reachable (it often blocks automatic requests), keeping previous numbers:", e, file=sys.stderr)
     if not ok:
         print("ERROR: no source could be updated (see messages above).", file=sys.stderr)
         return 1
@@ -123,7 +122,7 @@ def main():
     new.setdefault("from_year", 2012)
     header = ("# Citations per year, written by tools/citations.py (run monthly by the GitHub Action).\n"
               "# Do not edit by hand; it is overwritten. from_year = first year shown in the CV.\n")
-    OUT.write_text(header + yaml.safe_dump({"from_year": new["from_year"], "updated": new.get("updated") or "", "scopus": {k: v for k, v in (new.get("scopus") or {}).items() if k != "documents"}, "scholar": new.get("scholar") or {}},
+    OUT.write_text(header + yaml.safe_dump({"from_year": new["from_year"], "updated": new.get("updated") or "", "scopus": {k: v for k, v in (new.get("scopus") or {}).items() if k != "documents"}, "openalex": new.get("openalex") or {}, "scholar": new.get("scholar") or {}},
                                            sort_keys=False, allow_unicode=True), encoding="utf-8")
     return 0
 
