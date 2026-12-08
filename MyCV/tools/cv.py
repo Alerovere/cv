@@ -9,6 +9,7 @@
 
 Needs Python 3.9+, PyYAML and a TeX distribution (latexmk, pdflatex, xelatex, biber).
 """
+import datetime
 import re
 import shutil
 import subprocess
@@ -295,30 +296,37 @@ def publication_stats_block(state, lang):
 
 
 def citations_block(lang):
-    """Citations per year from content/citations.yaml (written by tools/citations.py)."""
+    """Chart of citations per year from content/citations.yaml (written by tools/citations.py)."""
     path = CONTENT / "citations.yaml"
     data = read_yaml(path) if path.exists() else {}
-    srcs = [(k, n) for k, n in (("scopus", "Scopus"), ("openalex", "OpenAlex"), ("scholar", "Google Scholar")) if (data.get(k) or {}).get("total")]
+    styles = {"scopus": ("Scopus", "Sepia", "*"), "openalex": ("OpenAlex", "teal", "square*"), "scholar": ("Google Scholar", "gray", "triangle*")}
+    srcs = [k for k in styles if (data.get(k) or {}).get("total")]
     if not srcs:
         return ""
     first = int(data.get("from_year") or 0)
-    yrs = sorted({int(y) for k, _ in srcs for y in (data[k].get("by_year") or {}) if int(y) >= first})
+    this_year = datetime.date.today().year
     upd = str(data.get("updated", ""))
-    if lang == "en":
-        head = "\\textbf{Citations} (%s, updated %s)" % (", ".join(n for _, n in srcs), upd)
-        tot, hix, yr = "Total", "h-index", "Year"
-    else:
-        head = "\\textbf{Citazioni} (%s, aggiornate al %s)" % (", ".join(n for _, n in srcs), upd)
-        tot, hix, yr = "Totale", "h-index", "Anno"
-    rows = ["%s & %s \\\\" % (yr if yrs else "", " & ".join("\\textbf{%s}" % n for _, n in srcs)), "\\hline"]
-    for y in yrs:
-        rows.append("%d & %s \\\\" % (y, " & ".join(str((data[k].get("by_year") or {}).get(y, (data[k].get("by_year") or {}).get(str(y), "--"))) for k, _ in srcs)))
-    if yrs:
-        rows.append("\\hline")
-    rows.append("%s & %s \\\\" % (tot, " & ".join(str(data[k].get("total", "--")) for k, _ in srcs)))
-    rows.append("%s & %s \\\\" % (hix, " & ".join(str(data[k].get("h_index", "--")) for k, _ in srcs)))
-    return ("\\medskip\n\\begin{center}\n{\\normalfont %s}\\par\\smallskip\n{\\small\\normalfont\\begin{tabular}{l%s}\n%s\n\\end{tabular}}\n\\end{center}\n"
-            % (head, "r" * len(srcs), "\n".join(rows)))
+    en = lang == "en"
+    head = ("\\textbf{Citations per year} (updated %s)" if en else "\\textbf{Citazioni per anno} (aggiornate al %s)") % upd
+    plots, legend = [], []
+    for k in srcs:
+        name, col, mark = styles[k]
+        by = {int(y): int(n) for y, n in (data[k].get("by_year") or {}).items() if int(y) >= first}
+        pts = " ".join("(%d,%d)" % (y, n) for y, n in sorted(by.items()))
+        part = (" (%s)" % ("partial year" if en else "anno in corso")) if by and max(by) == this_year else ""
+        if pts:
+            plots.append("\\addplot[color=%s, thick, mark=%s, mark size=1.4pt] coordinates {%s};" % (col, mark, pts))
+            legend.append("%s: %s %s, h-index %s" % (name, "{:,}".format(int(data[k]["total"])).replace(",", "," if en else "."),
+                                                      "total" if en else "totali", data[k].get("h_index", "--")))
+    if not plots:
+        return ""
+    note = ("Last year shown is the current, incomplete year." if en else "L'ultimo anno è quello in corso, ancora parziale.")
+    return ("\\medskip\n\\begin{center}\n{\\normalfont %s}\\par\\smallskip\n"
+            "\\begin{tikzpicture}\n\\begin{axis}[width=0.95\\textwidth, height=6.5cm, font=\\footnotesize, ymin=0, xtick distance=2,"
+            " x tick label style={/pgf/number format/1000 sep=}, y tick label style={/pgf/number format/1000 sep=},"
+            " grid=major, grid style={gray!20}, axis lines=left, legend style={at={(0.02,0.98)}, anchor=north west, draw=none, fill=white, fill opacity=0.8, font=\\footnotesize}, legend cell align=left]\n"
+            "%s\n\\legend{%s}\n\\end{axis}\n\\end{tikzpicture}\\par\n{\\scriptsize\\normalfont %s}\n\\end{center}\n"
+            % (head, "\n".join(plots), ",".join("{%s}" % l for l in legend), note))
 
 
 # --------------------------------------------------------------------------- rendering

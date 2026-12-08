@@ -10,6 +10,8 @@
 \usepackage{inter} % https://tug.org/FontCatalogue/
 \renewcommand*\familydefault{\sfdefault}
 \usepackage{graphicx}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
 \setlength{\emergencystretch}{3em}
 
 \usepackage{geometry}
@@ -70,12 +72,12 @@ right=2.5cm
     urlcolor=Sepia,
     pdftitle={My Resume}}
 
-\usepackage[page]{totalcount}
+\usepackage{lastpage}
 \usepackage{fancyhdr}
 \pagestyle{fancy}
 \renewcommand{\headrulewidth}{0pt}	
 \fancyhf{}							
-\cfoot{\color{darkgray} @@full_name@@ CV (@@lang_code@@) -- Page \thepage{} of \totalpages}
+\cfoot{\color{darkgray} @@full_name@@ CV (@@lang_code@@) -- Page \thepage{} of \pageref*{LastPage}}
 
 
 \usepackage[backend=biber,style=apa,sorting=ydnt,uniquename=false,isbn=false,maxbibnames=99,url=false,giveninits=true,eprint=false]{biblatex}
