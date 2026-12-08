@@ -1,6 +1,9 @@
 # Citations per year, written by tools/citations.py (run monthly by the GitHub Action).
 # Do not edit by hand; it is overwritten. from_year = first year shown in the CV.
 from_year: 2012
-updated: ''
-scopus: {}
+updated: 12/2026
+scopus:
+  total: 6296
+  h_index: 44
+  by_year: {}
 scholar: {}
