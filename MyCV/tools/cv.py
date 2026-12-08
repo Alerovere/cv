@@ -499,6 +499,8 @@ def build(state, targets):
                 r = subprocess.run(cmd, cwd=d, stdout=log, stderr=subprocess.STDOUT)
         if r.returncode:
             errs = [l for l in (d / "cv.log").read_text(errors="replace").splitlines() if l.startswith("!") or ".tex:" in l][:10] if (d / "cv.log").exists() else []
+            if not errs:  # no TeX error line (e.g. biber or a missing font): show the end of the build log
+                errs = (d / "build.log").read_text(errors="replace").splitlines()[-40:]
             raise CVError("LaTeX failed for %s:\n%s\nFull log: %s" % (target, "\n".join(errs), d / "build.log"))
         shutil.copyfile(d / "cv.pdf", OUTPUT / name)
         print("  -> output/" + name)
