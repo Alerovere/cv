@@ -30,7 +30,7 @@ ROOT = Path(__file__).resolve().parent.parent
 BIB = ROOT / "content" / "publications.bib"
 IGNORE = ROOT / "content" / "publications-ignore.txt"
 REPORT = ROOT / "build" / "new-publications.md"
-UA = "MyCV-publication-updater/1.0 (+https://github.com/Alerovere/Resume)"
+UA = "MyCV-publication-updater/1.0 (+https://github.com/Alerovere/cv)"
 
 # Scopus document subtype -> (BibTeX type, cvtype or None when the type already says it)
 SUBTYPES = {

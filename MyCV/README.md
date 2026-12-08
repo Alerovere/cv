@@ -96,5 +96,5 @@ To rebuild only the site: `./cv website`. Preview it by opening `docs/index.html
 * Colours and fonts: `tools/website/style.css`.
 * The research map is drawn from the `map:` block in `content/sections/21-research-map.yaml`.
 * Publishing, once: on GitHub, Settings > Pages > Build and deployment > Source "Deploy from a branch",
-  Branch `main`, folder `/docs`. The site is then at https://alerovere.github.io/Resume/.
+  Branch `main`, folder `/docs`. The site is then at https://alerovere.github.io/cv/.
   After that, every commit that includes `docs/` updates the site, and the monthly citations Action does it too.
