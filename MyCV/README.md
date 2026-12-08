@@ -1,6 +1,6 @@
 # Alessio Rovere – CV
 
-Everything needed to produce the three CVs, from plain text files:
+Everything needed to produce the three CVs, from plain text files. **Istruzioni rapide in italiano: [COME-AGGIORNARE-IL-CV.md](COME-AGGIORNARE-IL-CV.md).**
 
 | PDF | Made from |
 | --- | --- |
