@@ -10,11 +10,11 @@ scholar_id: abP-3ggAAAAJ     # Google Scholar user id (the user=... part of the 
 homepage: https://avacard.app/Alerovere
 github: Alerovere
 
-# Social links shown in the short CV. icon = any Font Awesome 4 name (twitter-square, instagram, spotify, youtube-play, linkedin, ...)
+# Social links shown in the short CV. icon = any Font Awesome 4 name (facebook-square, instagram, spotify, youtube-play, linkedin, ...)
 social:
-  - icon: twitter-square
-    text: "@alessio_r_"
-    url: https://twitter.com/alessio_r_
+  - icon: facebook-square
+    text: Alessio Rovere
+    url: https://www.facebook.com/profile.php?id=61581792766864
   - icon: instagram
     text: "@Alessio_Rovere"
     url: https://www.instagram.com/alessio_rovere/

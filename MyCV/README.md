@@ -18,6 +18,7 @@ You never need to touch LaTeX. LaTeX is only the backend (`layout/`) that turns 
 ./cv add              # add a new entry (asks a few questions, writes it in the right file)
 ./cv add-pub new.bib  # add publications from a BibTeX export; ones already present are skipped
 ./cv check            # look for mistakes without building
+./cv map              # redraw the research-areas infographic (after editing its sites)
 ```
 
 ## Adding things by hand
@@ -60,6 +61,9 @@ Open the section file in `content/sections/` (numbered in the order they appear 
 * `content/profile.yaml` – name, contacts, social links, underline rules.
 * `content/short-cv.yaml` – the short CV's paragraphs (about, teaching, funding…).
 * `layout/` – LaTeX layouts, class file, portrait and maps (`field-data.key` is the editable Keynote source of the map). Only for changing the look.
+* Research-areas infographic (long CV): the sites, themes and colours are in the `map:` block at the bottom of
+  `content/sections/21-research-map.yaml`. `./cv build` redraws `layout/research-map-en.pdf` / `-it.pdf` when that
+  block changes (needs `python3 -m pip install matplotlib`); `./cv map` redraws them on demand.
 * `tools/` – the build script (Python 3.9+, needs `pyyaml`: `python3 -m pip install pyyaml`).
 
 Requirements: a TeX distribution (MacTeX / TeX Live) with `latexmk`, `pdflatex`, `xelatex` and `biber`.

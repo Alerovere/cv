@@ -10,7 +10,55 @@ title:
   en: Geographical research focus
   it: Aree di ricerca
 new_page: true
-figure: field-data.pdf    # image in layout/
+figure:                   # images in layout/, drawn from the `map:` block below
+  en: research-map-en.pdf
+  it: research-map-it.pdf
 intro:
   en: My research spans a broad range of geographical areas, focusing on coastal and sea-level changes. I investigate modern coastal transformations in Germany and Ghana. In tropical areas like Moorea, Tahiti, and Fiji, my studies explore the interactions between modern coastal processes and coral reef ecological dynamics. Additionally, I examine paleo sea-level variations (from the Holocene to the Pliocene) in diverse locations such as the Mediterranean, Cape Verde, the Bahamas, Aruba, Curaçao, Bonaire, Madagascar, Bermuda, Argentina, Brazil, Seychelles, South Africa, and Indonesia. My work also entails studying the underwater topography of coral reefs in the Maldives and ancient sea-level changes on the US East Coast during the Pliocene and Pleistocene epochs. I employ a variety of methodologies to tackle the complexities of marine and coastal geomorphology at these globally distributed sites. I have led research expeditions to all the aforementioned locations, overseeing logistics, securing research permits, and orchestrating the scientific organization of the fieldwork on multiple occasions.
   it: La mia ricerca copre una vasta gamma di aree geografiche, con un focus sui cambiamenti costieri e del livello del mare. Indago le dinamiche costiere moderne in Germania e Ghana. In località tropicali come Moorea, Tahiti e Fiji, i miei studi esplorano le interazioni tra i processi costieri moderni e le dinamiche ecologiche delle barriere coralline. Inoltre, esamino le variazioni del livello del mare paleo (dal Olocene al Pliocene) in diverse località come il Mediterraneo, Capo Verde, le Bahamas, Aruba, Curaçao, Bonaire, Madagascar, Bermuda, Argentina, Brasile, Seychelles, Sud Africa e Indonesia. Il mio lavoro include anche lo studio della topografia sottomarina delle barriere coralline nelle Maldive e i cambiamenti del livello del mare passati sulla costa est degli Stati Uniti durante il Pliocene e il Pleistocene. Utilizzo una varietà di metodologie per affrontare le complessità legate allo studio della geomorfologia marina e costiera in questi siti distribuiti a livello globale. Ho guidato spedizioni di ricerca in tutte le località sopra menzionate, supervisionando la logistica, ottenendo i permessi di ricerca e organizzando scientificamente il lavoro di campo in diverse occasioni.
+
+# The infographic under the text. `./cv build` redraws it when this block changes.
+# themes: one colour each (hex). sites: lat/lon in decimal degrees (south and west negative),
+# region = continent (counted in the headline), themes = one or two theme keys,
+# en/it = one-line description. Sites are numbered west to east automatically.
+map:
+  themes:
+    sea-level:  {color: "#1f5f8b", en: Paleo sea levels, it: Livelli del mare passati}
+    storms:     {color: "#e08e2b", en: Paleo storms, it: Paleo-tempeste}
+    coastal:    {color: "#2a9d8f", en: Modern coastal change, it: Dinamiche costiere moderne}
+    reefs:      {color: "#e76f51", en: Coral reefs, it: Barriere coralline}
+  sites:
+    - {name: Moorea & Tahiti, lat: -17.6, lon: -149.6, region: oceania, themes: [coastal, reefs],
+       en: Modern coastal processes and reef ecology, it: Processi costieri ed ecologia dei reef}
+    - {name: {en: US East Coast, it: Costa est USA}, lat: 36.0, lon: -76.5, region: north-america, themes: [sea-level],
+       en: Pliocene and Pleistocene sea levels, it: Livello del mare nel Pliocene e Pleistocene}
+    - {name: Bahamas, lat: 25.0, lon: -76.3, region: north-america, themes: [storms],
+       en: Paleo storms, it: Paleo-tempeste}
+    - {name: "Aruba, Curaçao, Bonaire", lat: 12.2, lon: -69.0, region: south-america, themes: [sea-level, reefs],
+       en: Paleo sea levels and fossil reef ecology, it: Livello del mare passato e reef fossili}
+    - {name: Bermuda, lat: 32.3, lon: -64.8, region: north-america, themes: [sea-level],
+       en: Paleo sea levels, it: Livello del mare passato}
+    - {name: {en: Argentina, it: Argentina}, lat: -45.0, lon: -67.0, region: south-america, themes: [sea-level],
+       en: Paleo sea levels, it: Livello del mare passato}
+    - {name: {en: Brazil, it: Brasile}, lat: -22.9, lon: -42.0, region: south-america, themes: [sea-level],
+       en: Paleo sea levels, it: Livello del mare passato}
+    - {name: {en: Cape Verde, it: Capo Verde}, lat: 16.0, lon: -23.5, region: africa, themes: [storms],
+       en: Paleo storms, it: Paleo-tempeste}
+    - {name: Ghana, lat: 5.2, lon: -1.0, region: africa, themes: [coastal],
+       en: Modern coastal change, it: Cambiamenti costieri moderni}
+    - {name: {en: Germany, it: Germania}, lat: 54.3, lon: 8.8, region: europe, themes: [coastal],
+       en: Modern coastal change, it: Cambiamenti costieri moderni}
+    - {name: {en: Mediterranean, it: Mediterraneo}, lat: 39.5, lon: 14.0, region: europe, themes: [sea-level, coastal],
+       en: Paleo and modern coastal change, it: Cambiamenti costieri passati e moderni}
+    - {name: {en: South Africa, it: Sudafrica}, lat: -34.3, lon: 21.5, region: africa, themes: [sea-level],
+       en: Pliocene sea levels, it: Livello del mare nel Pliocene}
+    - {name: Madagascar, lat: -22.5, lon: 43.4, region: africa, themes: [sea-level],
+       en: Paleo sea levels, it: Livello del mare passato}
+    - {name: Seychelles, lat: -4.6, lon: 55.5, region: africa, themes: [sea-level],
+       en: Paleo sea levels, it: Livello del mare passato}
+    - {name: {en: Maldives, it: Maldive}, lat: 4.2, lon: 73.5, region: asia, themes: [reefs],
+       en: Underwater topography of coral reefs, it: Topografia sottomarina dei reef}
+    - {name: Indonesia, lat: -5.5, lon: 120.0, region: asia, themes: [sea-level],
+       en: Holocene sea levels, it: Livello del mare olocenico}
+    - {name: Fiji, lat: -17.8, lon: 178.0, region: oceania, themes: [coastal, reefs],
+       en: Modern coastal processes and reef ecology, it: Processi costieri ed ecologia dei reef}

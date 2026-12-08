@@ -6,6 +6,7 @@
     ./cv check              validate content without compiling
     ./cv add                add an entry or list item interactively
     ./cv add-pub FILE.bib   add new publications from a BibTeX file (skips ones already present)
+    ./cv map                redraw the research-areas infographic (needs matplotlib)
 
 Needs Python 3.9+, PyYAML and a TeX distribution (latexmk, pdflatex, xelatex, biber).
 """
@@ -36,7 +37,7 @@ BIBTYPE = {"article": "journal", "periodical": "other", "book": "book", "incolle
 SHORT_TAGS = ["work", "education", "honorary", "service", "editorial"]
 ENTRY_KEYS = {"title", "subtitle", "when", "text", "details", "short", "id"}
 SECTION_KEYS = {"title", "new_page", "compact", "show", "figure", "intro", "lists", "entries",
-                "heading", "subheading", "note", "groups"}
+                "heading", "subheading", "note", "groups", "map"}
 
 
 class CVError(Exception):
@@ -388,7 +389,7 @@ def render_long(state, lang):
         if sec.get("show") == "publication-stats":
             out.append(publication_stats_block(state, lang))
         if sec.get("figure"):
-            out.append("\\begin{figure}[h]\n\\centering\n\\includegraphics[width=\\textwidth]{%s}\n\\end{figure}" % sec["figure"])
+            out.append("\\begin{figure}[h]\n\\centering\n\\includegraphics[width=\\textwidth]{%s}\n\\end{figure}" % pick(sec["figure"], lang))
         for lst in sec.get("lists") or []:
             if lst.get("title"):
                 out.append("{\\normalfont\n\\subsection{%s}}" % T(lst["title"], lang, state))
@@ -475,6 +476,28 @@ def render_short(state):
 
 
 # --------------------------------------------------------------------------- build
+
+def refresh_maps(state, force=False):
+    """Redraw infographics whose `map:` data is newer than their PDFs (needs matplotlib)."""
+    for sec in state["sections"]:
+        if not sec.get("map"):
+            continue
+        outputs = sec["figure"] if isinstance(sec.get("figure"), dict) else {"en": sec["figure"], "it": sec["figure"]}
+        sources = [sec["_file"], ROOT / "tools" / "research_map.py"]
+        newest = max(f.stat().st_mtime for f in sources)
+        stale = [n for n in outputs.values() if not (LAYOUT / n).exists() or (LAYOUT / n).stat().st_mtime < newest]
+        if not (force or stale):
+            continue
+        try:
+            import research_map
+        except ImportError:
+            if force or any(not (LAYOUT / n).exists() for n in outputs.values()):
+                raise CVError("Drawing the research map needs matplotlib:  python3 -m pip install matplotlib")
+            print("Note: %s changed but matplotlib is missing, so the map PDF was not redrawn "
+                  "(python3 -m pip install matplotlib)." % sec["_file"].name)
+            continue
+        research_map.render(sec["map"], LAYOUT, outputs)
+
 
 def generate(state, targets):
     for target in targets:
@@ -655,11 +678,16 @@ def main(argv):
             for w in which:
                 if w not in TARGETS:
                     raise CVError("Unknown CV '%s'. Choose from: %s" % (w, ", ".join(TARGETS)))
+            if any(w.startswith("long") for w in which):
+                refresh_maps(state)
             build(state, which)
         elif cmd == "tex":
             check(state)
             generate(state, argv[1:] or list(TARGETS))
             print("LaTeX written to build/ (not compiled).")
+        elif cmd == "map":
+            check(state)
+            refresh_maps(state, force=True)
         elif cmd == "add":
             check(state)
             add(state)
