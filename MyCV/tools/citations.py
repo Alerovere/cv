@@ -8,7 +8,7 @@ Optional:                       SERPAPI_KEY      (used for Google Scholar if the
 A source that fails keeps its previous numbers, so the CV never loses data.
 Run:  python3 tools/citations.py
 """
-import datetime, html, json, os, re, sys, urllib.parse, urllib.request
+import datetime, json, os, re, sys, urllib.error, urllib.parse, urllib.request
 from pathlib import Path
 
 import yaml
@@ -20,33 +20,46 @@ UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chr
 
 def get(url, headers=None):
     req = urllib.request.Request(url, headers={"User-Agent": UA, **(headers or {})})
-    with urllib.request.urlopen(req, timeout=60) as r:
-        return r.read().decode("utf-8")
+    try:
+        with urllib.request.urlopen(req, timeout=60) as r:
+            return r.read().decode("utf-8")
+    except urllib.error.HTTPError as e:
+        body = e.read().decode("utf-8", "replace")[:300]
+        raise RuntimeError("HTTP %s from %s: %s" % (e.code, url.split("?")[0], body)) from None
 
 
 def scopus(author_id, key):
+    """Uses only the Scopus Search API, which works with a plain API key (no campus network needed)."""
     h = {"X-ELS-APIKey": key, "Accept": "application/json"}
     if os.environ.get("SCOPUS_INSTTOKEN"):
         h["X-ELS-Insttoken"] = os.environ["SCOPUS_INSTTOKEN"]
-    a = json.loads(get("https://api.elsevier.com/content/author/author_id/%s?view=METRICS" % author_id, h))
-    a = a["author-retrieval-response"][0]
-    total = int(a["coredata"]["citation-count"])
-    hidx = int(a.get("h-index") or 0)
-    # Citations per year = documents indexed in Scopus that cite the author, by publication year.
+    base = "https://api.elsevier.com/content/search/scopus?"
+
+    def search(query, **kw):
+        return json.loads(get(base + urllib.parse.urlencode({"query": query, **kw}), h))["search-results"]
+
+    # The author's documents: total citations and h-index from their cited-by counts.
+    cites, start = [], 0
+    while True:
+        r = search("AU-ID(%s)" % author_id, start=start, count=25, field="citedby-count,prism:coverDate")
+        rows = [e for e in r.get("entry") or [] if "error" not in e]
+        cites += [int(e.get("citedby-count") or 0) for e in rows]
+        years = [int(e["prism:coverDate"][:4]) for e in rows if e.get("prism:coverDate")]
+        start += 25
+        if not rows or start >= int(r["opensearch:totalResults"]):
+            break
+    if not cites:
+        raise RuntimeError("no documents found for Scopus author %s" % author_id)
+    cites.sort(reverse=True)
+    hidx = sum(1 for i, c in enumerate(cites, 1) if c >= i)
+    # Citations per year = Scopus documents published that year that cite the author.
     by_year, this_year = {}, datetime.date.today().year
-    first = this_year
-    q = urllib.parse.quote("AU-ID(%s)" % author_id)
-    s = json.loads(get("https://api.elsevier.com/content/search/scopus?query=%s&sort=pubyear&count=1&field=prism:coverDate" % q, h))
-    entries = s["search-results"].get("entry") or []
-    if entries and entries[0].get("prism:coverDate"):
-        first = int(entries[0]["prism:coverDate"][:4])
+    first = int(search("AU-ID(%s)" % author_id, count=1, sort="pubyear", field="prism:coverDate")["entry"][0]["prism:coverDate"][:4])
     for y in range(first, this_year + 1):
-        q = urllib.parse.quote("REFAUID(%s) AND PUBYEAR = %d" % (author_id, y))
-        s = json.loads(get("https://api.elsevier.com/content/search/scopus?query=%s&count=1&field=dc:identifier" % q, h))
-        n = int(s["search-results"]["opensearch:totalResults"])
+        n = int(search("REFAUID(%s) AND PUBYEAR = %d" % (author_id, y), count=1, field="dc:identifier")["opensearch:totalResults"])
         if n:
             by_year[y] = n
-    return {"total": total, "h_index": hidx, "by_year": by_year}
+    return {"total": sum(cites), "h_index": hidx, "documents": len(cites), "by_year": by_year}
 
 
 def scholar_direct(user):
@@ -99,12 +112,15 @@ def main():
             print("Google Scholar: %(total)s citations, h-index %(h_index)s" % new["scholar"])
     else:
         print("Google Scholar skipped (set scholar_id in profile.yaml)", file=sys.stderr)
+    if not ok:
+        print("ERROR: no source could be updated (see messages above).", file=sys.stderr)
+        return 1
     if ok:
         new["updated"] = datetime.date.today().strftime("%m/%Y")
     new.setdefault("from_year", 2012)
     header = ("# Citations per year, written by tools/citations.py (run monthly by the GitHub Action).\n"
               "# Do not edit by hand; it is overwritten. from_year = first year shown in the CV.\n")
-    OUT.write_text(header + yaml.safe_dump({"from_year": new["from_year"], "updated": new.get("updated") or "", "scopus": new.get("scopus") or {}, "scholar": new.get("scholar") or {}},
+    OUT.write_text(header + yaml.safe_dump({"from_year": new["from_year"], "updated": new.get("updated") or "", "scopus": {k: v for k, v in (new.get("scopus") or {}).items() if k != "documents"}, "scholar": new.get("scholar") or {}},
                                            sort_keys=False, allow_unicode=True), encoding="utf-8")
     return 0
 
