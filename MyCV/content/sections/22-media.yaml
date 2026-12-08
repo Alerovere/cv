@@ -1,0 +1,64 @@
+# Section of the long CV (22-media.yaml).
+# Every text field is either one string (used for both languages) or
+#   en: English text
+#   it: Italian text
+# Formatting: **bold**, *italic*, __underline__, [link text](https://...), new line = line break.
+# No LaTeX needed: characters like & % _ € are handled automatically.
+# Newest entries go at the top. `./cv add` inserts a new entry here for you.
+
+title:
+  en: Media reports
+  it: Terza Missione - Rassegna stampa
+new_page: true
+intro:
+  en: My research activities have been featured in numerous media outlets, including newspapers, radio stations, television channels, and websites. Below, I provide a summary of the principal media reports covering my work.
+  it: Le mie attività di ricerca hanno ricevuto attenzione da parte di vari mezzi di comunicazione, inclusi giornali, stazioni radio, canali televisivi e siti web. Di seguito, fornisco un riepilogo dei principali servizi giornalistici che hanno trattato il mio lavoro.
+
+lists:
+  - items:
+      - label: '2023'
+        text: '"Ancient warning of a rising sea" (Washington Post, Press, International)'
+      - label: '2023'
+        text: '"Il livello del mare sta salendo. E le nostre coste sono a rischio" (Domani, Press, National)'
+      - label: '2023'
+        text: '"Ambiente, lo studio: "Livello mare nel 2100 fino a un metro in più rispetto a oggi" (Sky Tg 24, Web Press, National)'
+      - label: '2023'
+        text: '"Cambiamento climatico e gas serra, nel 2100 il livello del mare può aumentare di un metro: laguna di Venezia sorvegliata speciale" (Il Gazzettino, Web Press, National)'
+      - label: '2023'
+        text: '"Il nuovo report sul cambiamento climatico: Il mare invaderà certamente le coste, ma possiamo agire per rallentare il fenomeno" (La Stampa, Press, National)'
+      - label: '2023'
+        text: '"Aruba’s Bocas: home to the rarest fossil reefs on the planet!" (Aruba today, Web Press, International)'
+      - label: '2022'
+        text: '"Se sparisse il ghiaccio dei Poli..." (Focus, Press, National)'
+      - label: '2021'
+        text: '"Surprisingly fast ice-melts in past raise fears about sea level rise" (Horizon Magazine, Web Press, National)'
+      - label: '2021'
+        text: '"E se il mare del passato fosse stato più basso di quanto crediamo?" (Oggiscienza, Press, National)'
+      - label: '2020'
+        text: '"La sfida delle inondazioni, sempre più violente e frequenti" (Le Scienze, Press, National)'
+      - label: '2020'
+        text: '"South African seas up to 30m higher show a wet planet under siege" (Daily Maverick, Press, International)'
+      - label: '2020'
+        text: '"Sea-level rise projections can improve with state-of-the-art model" (Science Daily, Press, International)'
+      - label: '2017'
+        text: '"Ancient storms could have hurled huge boulders, scientists say" (Washington post, Press, International)'
+      - label: '2017'
+        text: '"Drohnen liefern detailreiche Einblicke in Korallenriffe" (Der Standard, Press, International)'
+      - label: '2017'
+        text: '"Mit Drohnen über dem Korallenriff" (Deutschland Radio, Radio, International)'
+      - label: '2017'
+        text: '"Riffe schützen Inseln vor Monsterwellen. Die Welle" (Die Welle, Web press, International)'
+      - label: '2017'
+        text: '"Drohnen für die Wissenschaft" (Arte TV, Television, International)'
+      - label: '2017'
+        text: '"Mit Drohnen gegen die Korallenbleiche" (Welt, Television, International)'
+      - label: '2016'
+        text: '"I droni contro l’erosione delle coste" (Dronezine, Press, National)'
+      - label: '2015'
+        text: '"Quatre chercheurs au milieu des surfeurs" (La Depeche de Tahiti, Press, International)'
+      - label: '2013'
+        text: '"Il business che spinge la startup é l’ecosistema costiero" (Il Secolo XIX, Press, National)'
+      - label: '2013'
+        text: '"How High Could the Tide Go?" (New York Times, Press, International)'
+      - label: '2011'
+        text: '"I protagonisti della ricerca scientifica in mare si raccontano" (SubAqua magazine, Press, National)'

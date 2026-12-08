@@ -1,0 +1,13 @@
+# Section of the long CV (20-publication-stats.yaml).
+# Every text field is either one string (used for both languages) or
+#   en: English text
+#   it: Italian text
+# Formatting: **bold**, *italic*, __underline__, [link text](https://...), new line = line break.
+# No LaTeX needed: characters like & % _ € are handled automatically.
+# Newest entries go at the top. `./cv add` inserts a new entry here for you.
+
+title:
+  en: Scientific production
+  it: Produzione scientifica
+new_page: true
+show: publication-stats   # automatic summary from publications.bib + citations table (content/citations.yaml)

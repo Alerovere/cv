@@ -1,0 +1,204 @@
+# Section of the long CV (16-theses.yaml).
+# Every text field is either one string (used for both languages) or
+#   en: English text
+#   it: Italian text
+# Formatting: **bold**, *italic*, __underline__, [link text](https://...), new line = line break.
+# No LaTeX needed: characters like & % _ € are handled automatically.
+# Newest entries go at the top. `./cv add` inserts a new entry here for you.
+
+title:
+  en: BSc and MSc theses supervised
+  it: Tesi di laurea
+compact: true   # smaller headings, tighter spacing
+intro:
+  en: I supervised as main or co-supervisor {{count}} BSc or MSc students from different European Universities.
+  it: Ho supervisionato come relatore o correlatore le tesi di {{count}} studenti di laurea magistrale (MSc) o triennale (BSc), provenienti da diverse istituzioni europee.
+
+entries:
+
+  - title: Alessia Marchiorello
+    subtitle: Università Ca' Foscari Venezia
+    when: MSc 2025
+    text: 'Valutazione dell''inondazione costiera ed erosione sotto diversi scenari futuri in una zona a rischio: il villaggio di Dzita, Ghana'
+
+  - title: Giorgia Andreola
+    subtitle: Università Ca' Foscari Venezia
+    when: BSc 2025
+    text: 'Analisi satellitare con CoastSat dell’evoluzione della linea di costa nel delta del Volta (Ghana): impatti antropici e dinamiche naturali'
+
+  - title: Tobia Lahbi
+    subtitle: Università Ca' Foscari Venezia
+    when: BSc 2025
+    text: Reconstructing Bahìa Laura's Coastal Evolution Through Wave Dynamics
+
+  - title: Filippo Gobbo
+    subtitle: Università Ca' Foscari Venezia
+    when: BSc 2025
+    text: Analisi granulometrica di depositi tardo-quaternari nel settore costiero del Brasile meridionale
+
+  - title: Gabriele Simionato
+    subtitle: Università Ca' Foscari Venezia
+    when: BSc 2025
+    text: Remote sensing applicato all'analisi morfostratigrafica del settore costiero centro-meridionale Brasiliano
+
+  - title: Laura Alessandrini
+    subtitle: Università Ca' Foscari Venezia
+    when: BSc 2024
+    text: Analisi granulometrica tramite diverse tecniche analitiche di campioni di sedimenti costieri prelevati lungo la costa est degli Stati Uniti (South Carolina) datati all'ultimo interglaciale (125 Ka)
+
+  - title: Andrea Osti
+    subtitle: Università Ca' Foscari Venezia
+    when: MSc 2024
+    text:
+      en: '**Supervisor**. Movimenti verticali del suolo nell’area nord della Laguna di Venezia durante l’Olocene'
+      it: '**Relatore**. Movimenti verticali del suolo nell’area nord della Laguna di Venezia durante l’Olocene'
+
+  - title: Enrico Muletto
+    subtitle: Università Ca' Foscari Venezia
+    when: BSc 2024
+    text:
+      en: '**Supervisor**. Valutazione spostamento di un mega-masso lungo una costa rocciosa sfruttando equazioni idrodinamiche'
+      it: '**Relatore**. Valutazione spostamento di un mega-masso lungo una costa rocciosa sfruttando equazioni idrodinamiche'
+
+  - title: Martina Marinello
+    subtitle: Università Ca' Foscari Venezia
+    when: BSc 2023
+    text: Ricostruzione di ambienti costieri a Ilha do Sal (Capo Verde) generati da ondazioni estreme tramite il rilevamento con sistemi a pilotaggio remoto e tecniche fotogrammetriche
+
+  - title: Anna Agnoletto
+    subtitle: Università Ca' Foscari Venezia
+    when: BSc 2023
+    text: 'Divulgazione scientifica e storytelling: i coralli dei Caraibi come testimoni di un clima passato usato come analogo dei cambiamenti climatici futuri'
+
+  - title: Matilde Perciballi
+    subtitle: Università Ca' Foscari Venezia
+    when: BSc 2023
+    text:
+      en: '**Supervisor**. Indagare le potenzialità della Structure from Motion assistita da LiDAR: un caso di studio sul gruppo alpino Civetta Moiazza'
+      it: '**Relatore**. Indagare le potenzialità della Structure from Motion assistita da LiDAR: un caso di studio sul gruppo alpino Civetta Moiazza'
+
+  - title: Giorgio Stocco
+    subtitle: Università Ca' Foscari Venezia
+    when: BSc 2023
+    text:
+      en: '**Supervisor**. Mappatura GIS delle beachrocks presenti lungo un tratto di Riviera ligure di Ponente e considerazioni riguardo il loro utilizzo come indicatori della variazione del livello del mare dall’età pre-industriale'
+      it: '**Relatore**. Mappatura GIS delle beachrocks presenti lungo un tratto di Riviera ligure di Ponente e considerazioni riguardo il loro utilizzo come indicatori della variazione del livello del mare dall’età pre-industriale'
+
+  - title: Juan Sebastian Garzòn Alvarado
+    subtitle: University of Münster
+    when: MSc 2022
+    text:
+      en: '**Supervisor**. A methodology to compare sea-level index points and sea-level models'
+      it: '**Relatore**. A methodology to compare sea-level index points and sea-level models'
+
+  - title: Inès Vejzovic
+    subtitle: Universität Bremen
+    when: MSc 2022
+    text:
+      en: '**Supervisor**. Evaluating the potential of nearshore Satellite-Derived Bathymetry (SDB) for Moorea Island using various data sets'
+      it: '**Relatore**. Evaluating the potential of nearshore Satellite-Derived Bathymetry (SDB) for Moorea Island using various data sets'
+
+  - title: Dennis Frenke
+    subtitle: Universität Bremen
+    when: BSc 2021
+    text:
+      en: '**Supervisor**. Reassessment of Pleistocene amino acid racemization ages in the Mediterranean'
+      it: '**Relatore**. Reassessment of Pleistocene amino acid racemization ages in the Mediterranean'
+
+  - title: Anna Rosati
+    subtitle: Università degli Studi di Genova
+    when: MSc 2020
+    text:
+      en: '**Co-Supervisor**. Extreme storms in Liguria in present and in future sea level rise conditions'
+      it: '**Correlatore**. Extreme storms in Liguria in present and in future sea level rise conditions'
+
+  - title: Clayton Soares
+    subtitle: Universität Bremen
+    when: MSc 2020
+    text:
+      en: '**Supervisor**. Database creation and analysis of subaqueous dune characteristics, Weser estuary'
+      it: '**Relatore**. Database creation and analysis of subaqueous dune characteristics, Weser estuary'
+
+  - title: Despo Kyriakoudi
+    subtitle: Universität Bremen
+    when: MSc 2020
+    text:
+      en: '**Supervisor**. Assessment and modelling of paleo and future tsunami waves: a case study for Ognina, SE Sicily (Italy)'
+      it: '**Relatore**. Assessment and modelling of paleo and future tsunami waves: a case study for Ognina, SE Sicily (Italy)'
+
+  - title: Ann-Kathrin Petersen
+    subtitle: Universität Bremen
+    when: BSc 2020
+    text:
+      en: '**Supervisor**. Analysis of Last Interglacial virtual outcrops in Curacao, Leeward Antilles'
+      it: '**Relatore**. Analysis of Last Interglacial virtual outcrops in Curacao, Leeward Antilles'
+
+  - title: Marco Tack
+    subtitle: Universität Bremen
+    when: MSc 2020
+    text:
+      en: '**Supervisor**. Last Interglacial reef terraces in Bonaire, Netherlands Antilles'
+      it: '**Relatore**. Last Interglacial reef terraces in Bonaire, Netherlands Antilles'
+
+  - title: Marc K. Brand
+    subtitle: Universität Bremen
+    when: MSc 2019
+    text:
+      en: '**Supervisor**. Shoreline changes in Liguria, Italy'
+      it: '**Relatore**. Shoreline changes in Liguria, Italy'
+
+  - title: Bastian Hirsche
+    subtitle: Universität Bremen
+    when: BSc 2018
+    text:
+      en: '**Supervisor**. Shoreline changes in the island of Helgoland within one season'
+      it: '**Relatore**. Shoreline changes in the island of Helgoland within one season'
+
+  - title: Maria Reimer
+    subtitle: Universität Bremen
+    when: MSc 2018
+    text:
+      en: '**Supervisor**. Last Interglacial sea levels in the Bergeggi marine cave, Italy'
+      it: '**Relatore**. Last Interglacial sea levels in the Bergeggi marine cave, Italy'
+
+  - title: Patrick Boyden
+    subtitle: Universität Bremen
+    when: MSc 2018
+    text:
+      en: '**Supervisor**. Effects of Hurricane Matthew under different sea level scenarios'
+      it: '**Relatore**. Effects of Hurricane Matthew under different sea level scenarios'
+
+  - title: Jan Drechsel
+    subtitle: Universität Bremen
+    when: MSc 2018
+    text:
+      en: '**Supervisor**. Drones As Low-Altitude Remote Sensing Tool In Coastal Areas'
+      it: '**Relatore**. Drones As Low-Altitude Remote Sensing Tool In Coastal Areas'
+
+  - title: Carl Grellet–Munoz
+    subtitle: EPHE-CRIOBE-Université de Perpignan
+    when: MSc 2016
+    text:
+      en: '**Co-Supervisor**. Involvement of coral shapes in reef structural complexity'
+      it: '**Correlatore**. Involvement of coral shapes in reef structural complexity'
+
+  - title: Katarina Trstenjak
+    subtitle: Universität Bremen
+    when: MSc 2016
+    text:
+      en: '**Co-Supervisor**. Short and medium term coastal changes in Keta (Ghana) – local views and interpretations'
+      it: '**Correlatore**. Short and medium term coastal changes in Keta (Ghana) – local views and interpretations'
+
+  - title: Giorgia Russo
+    subtitle: Università degli Studi di Genova
+    when: MSc 2010
+    text:
+      en: '**Co-Supervisor**. Maldivian reefs: geomorphological and environmental characteristics'
+      it: '**Correlatore**. Maldivian reefs: geomorphological and environmental characteristics'
+
+  - title: Stefano Bellati
+    subtitle: Università degli Studi di Genova
+    when: MSc 2006
+    text:
+      en: '**Co-Supervisor**. Valutazione degli effetti della pesca del dattero di mare (L. lithophaga) sulla tessitura dei clasti al piede della falesia'
+      it: '**Correlatore**. Valutazione degli effetti della pesca del dattero di mare (L. lithophaga) sulla tessitura dei clasti al piede della falesia'

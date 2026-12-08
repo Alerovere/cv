@@ -1,0 +1,36 @@
+# Section of the long CV (23-outreach.yaml).
+# Every text field is either one string (used for both languages) or
+#   en: English text
+#   it: Italian text
+# Formatting: **bold**, *italic*, __underline__, [link text](https://...), new line = line break.
+# No LaTeX needed: characters like & % _ € are handled automatically.
+# Newest entries go at the top. `./cv add` inserts a new entry here for you.
+
+title:
+  en: Outreach
+  it: Terza Missione - Divulgazione
+intro:
+  en: I am actively involved in disseminating my scientific work through content creation on social media channels, with a focus on enhancing science communication. For example, a recent video featuring my expertise produced by Ca' Foscari has garnered approximately 67,000 views on TikTok and 29,000 on Instagram.
+  it: Sono attivamente impegnato nella diffusione del mio lavoro scientifico attraverso la creazione di contenuti sui canali di social media, con un particolare interesse per la comunicazione scientifica. Ad esempio, un recente video che illustra la mia competenza prodotto da Ca' Foscari ha ottenuto circa 67.000 visualizzazioni su TikTok e 29.000 su Instagram.
+
+entries:
+
+  - title: YouTube
+    subtitle: '@CoastalScience'
+    text:
+      en: I create and share videos covering field techniques, geographic information systems, and daily routines in fieldwork. My channel currently has 395 subscribers, and my videos have amassed about 52,000 views, with a total watch time of nearly 3,000 hours.
+      it: Creo e condivido video che trattano tecniche di campo, sistemi informativi geografici e routine quotidiane di lavoro sul campo. Il mio canale attualmente conta 395 iscritti, e i miei video hanno raggiunto circa 52.000 visualizzazioni, con un tempo di visione totale di quasi 3.000 ore.
+
+  - title: Podcast
+    subtitle: Storie di Mare
+    text:
+      en: I produce and host a podcast titled "Storie di Mare," which utilizes storytelling to educate listeners about coastal and marine processes. My episodes have collectively been streamed approximately 2,400 times, and are available on platforms like Spotify, YouTube, and Amazon Music.
+      it: Produco e conduco un podcast intitolato "Storie di Mare", che utilizza il racconto per educare gli ascoltatori sui processi costieri e marini. Le mie puntate sono state ascoltate in streaming circa 2.400 volte e sono disponibili su piattaforme come Spotify, YouTube e Amazon Music.
+
+  - title:
+      en: Environmental Education
+      it: Educazione Ambientale
+    subtitle: Sons of the Ocean
+    text:
+      en: I collaborate with "Sons of the Ocean," a non-profit organization dedicated to environmental education for school-aged children and youth. I contribute media content, including video commentaries for social media, and give presentations aimed at science outreach.
+      it: Collaboro con "Sons of the Ocean", un'organizzazione no-profit dedicata all'educazione ambientale per bambini e giovani in età scolare. Contribuisco con contenuti multimediali, inclusi commenti video per i social media, e tengo presentazioni volte alla divulgazione scientifica.

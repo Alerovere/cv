@@ -1,0 +1,132 @@
+# Section of the long CV (13-postdocs.yaml).
+# Every text field is either one string (used for both languages) or
+#   en: English text
+#   it: Italian text
+# Formatting: **bold**, *italic*, __underline__, [link text](https://...), new line = line break.
+# No LaTeX needed: characters like & % _ € are handled automatically.
+# Newest entries go at the top. `./cv add` inserts a new entry here for you.
+
+title:
+  en: Mentoring of postdoctoral researchers
+  it: Supervisione di postdocs
+compact: true   # smaller headings, tighter spacing
+intro:
+  en: Since establishing my own research group at the University of Bremen, I have mentored {{count}} postdoctoral researchers. All of them have now completed their positions in my group and, have successfully transitioned to other academic positions or into industry roles.
+  it: Da quando ho fondato il mio gruppo di ricerca presso l'Università di Brema, ho guidato {{count}} ricercatori post-dottorato. Tutti hanno ormai concluso la loro posizione nel mio gruppo e, dopo aver lasciato il mio team, hanno trovato successo in altre posizioni accademiche o nel settore industriale.
+
+entries:
+
+  - title: Dr. Ciro Cerrone
+    subtitle: Università Ca' Foscari Venezia
+    when: 2023 to 2025
+    details:
+      - label:
+          en: Research Topic
+          it: Tema di ricerca
+        text:
+          en: Last Interglacial sea level changes in South America, Atlantic Ocean.
+          it: Variazioni del livello del mare nell'ultimo interglaciale in Sud America, Oceano Atlantico.
+
+  - title: Dr. Silas Dean
+    subtitle: Università Ca' Foscari Venezia
+    when: 2022 to 2025
+    details:
+      - label:
+          en: Research Topic
+          it: Tema di ricerca
+        text:
+          en: Last Interglacial sea level changes on the US East Coast.
+          it: Variazioni del livello del mare nell'ultimo interglaciale nella Costa Est degli Stati Uniti.
+
+  - title: Dr. Denovan Chauveau
+    subtitle: Università Ca' Foscari Venezia
+    when: 2022 to 2025
+    details:
+      - label:
+          en: Research Topic
+          it: Tema di ricerca
+        text:
+          en: Last-Interglacial sea-level oscillations from stratigraphic forward models on coral reefs.
+          it: Oscillazioni del livello del mare nell'ultimo interglaciale da modelli stratigrafici di coral reefs.
+
+  - title: Dr. Nikos Georgiou
+    subtitle: Università Ca' Foscari Venezia
+    when: 2022 to 2025
+    details:
+      - label:
+          en: Research Topic
+          it: Tema di ricerca
+        text:
+          en: Extreme waves in the Last Interglacial and associated coastal landforms.
+          it: Ondazioni estreme nell'ultimo interglaciale e forme costiere associate.
+
+  - title: Dr. Patrick Boyden
+    subtitle: Universität Bremen
+    when: 2022 to 2025
+    details:
+      - label:
+          en: Research Topic
+          it: Tema di ricerca
+        text:
+          en: Ecology of fossil reefs on Aruba, Curacao and Bonaire.
+          it: Ecologia dei reef fossili nelle isole di Aruba, Curacao e Bonaire.
+
+  - title: Dr. Deirdre D. Ryan
+    subtitle: Universität Bremen
+    when: 2018 to 2021
+    details:
+      - label:
+          en: Research Topic
+          it: Tema di ricerca
+        text:
+          en: Morphology and dating of fossil beach ridges in Patagonia, Argentina.
+          it: Morfologia e datazione delle beach ridges fossili in Patagonia, Argentina.
+      - label:
+          en: Current position
+          it: Posizione attuale
+        text: Environmental Scientist - San Francisco Bay Regional Water Quality Control Board.
+
+  - title: Dr. Evan J. Gowan
+    subtitle: AWI Bremerhaven
+    when: 2018 to 2021
+    details:
+      - label:
+          en: Research Topic
+          it: Tema di ricerca
+        text:
+          en: Ice sheet modelling.
+          it: Modellizzazione dell'evoluzione di calotte glaciali.
+      - label:
+          en: Current position
+          it: Posizione attuale
+        text: Kumamoto University and KIKAI Institute for Coral Reef Sciences, Kagoshima, Japan.
+
+  - title: Dr. Thomas Lorscheid
+    subtitle: Universität Bremen
+    when: 2017 to 2018
+    details:
+      - label:
+          en: Research Topic
+          it: Tema di ricerca
+        text:
+          en: '*Indicative meaning* of Quaternary coastal landforms.'
+          it: '*Indicative meaning* di morfologie Quaternarie.'
+      - label:
+          en: Current position
+          it: Posizione attuale
+        text: Geodetic office - Frankfurt Am Main.
+
+  - title: Dr. Daniel Harris
+    subtitle: Leibniz ZMT - MARUM
+    when: 2014 to 2016
+    details:
+      - label:
+          en: Research Topic
+          it: Tema di ricerca
+        text:
+          en: Extreme waves on coral reefs and their future evolution.
+          it: Ondazioni estreme su barriere coralline e loro evoluzione futura.
+      - label:
+          en: Current position
+          it: Posizione attuale
+        text: Senior Lecturer - University of Queensland.

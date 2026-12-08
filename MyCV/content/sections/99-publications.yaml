@@ -1,0 +1,50 @@
+# Section of the long CV (99-publications.yaml).
+# Every text field is either one string (used for both languages) or
+#   en: English text
+#   it: Italian text
+# Formatting: **bold**, *italic*, __underline__, [link text](https://...), new line = line break.
+# No LaTeX needed: characters like & % _ € are handled automatically.
+# The publications themselves live in content/publications.bib.
+
+show: publication-list
+new_page: true
+heading:
+  en: '**Publications** List'
+  it: Lista delle **Pubblicazioni**
+subheading:
+  en: Publications list - Lista delle pubblicazioni
+  it: ''
+note:
+  en: |-
+    Names of postdocs, Ph.D. students and master students
+    under my supervision while the article was published are __underlined__
+  it: |-
+    *I nomi di assegnist\*, student\* di dottorato e student\* magistrali
+    che erano sotto la mia supervisione al momento della pubblicazione sono __sottolineati__.*
+
+# One block per publication type (cvtype in the .bib). Reorder or rename freely.
+groups:
+  - type: book
+    title:
+      en: Books and Book chapters
+      it: Libri e capitoli di libro
+  - type: journal
+    title:
+      en: Articles in international journals
+      it: Articoli su riviste scientifiche internazionali
+  - type: other
+    title:
+      en: Other peer-reviewed articles
+      it: Altri articoli peer reviewed
+  - type: proceedings
+    title:
+      en: Full papers in conference proceedings
+      it: Contributi completi in atti di convegno
+  - type: dataset
+    title:
+      en: Open-access datasets
+      it: Dataset ad accesso aperto
+  - type: presentation
+    title:
+      en: Selected presentations
+      it: Presentazioni selezionate

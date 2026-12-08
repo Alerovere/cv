@@ -1,0 +1,41 @@
+# Personal details shared by all three CVs.
+
+first_name: Alessio
+last_name: Rovere
+email: alessio.rovere@unive.it
+address: DAIS. Via Torino 155, Mestre (VE)
+orcid: 0000-0001-5575-1168
+scopus_id: '14016776300'      # Scopus Author ID (number in the Scopus profile URL), used by tools/citations.py
+scholar_id: abP-3ggAAAAJ     # Google Scholar user id (the user=... part of the profile URL)
+homepage: https://avacard.app/Alerovere
+github: Alerovere
+
+# Social links shown in the short CV. icon = any Font Awesome 4 name (twitter-square, instagram, spotify, youtube-play, linkedin, ...)
+social:
+  - icon: twitter-square
+    text: "@alessio_r_"
+    url: https://twitter.com/alessio_r_
+  - icon: instagram
+    text: "@Alessio_Rovere"
+    url: https://www.instagram.com/alessio_rovere/
+  - icon: spotify
+    text: Storie di Mare
+    url: https://open.spotify.com/show/1mksP88jgLHqKnndVkEoUq
+  - icon: youtube-play
+    text: "@CoastalScience"
+    url: https://www.youtube.com/c/AlessioRovereMarineScience/
+  - icon: linkedin
+    text: Alessio Rovere
+    url: https://www.linkedin.com/in/alessio-rovere-591836334
+
+# Your surname: always printed in bold in publication lists.
+bold_author: Rovere
+
+# People underlined in EVERY manuscript (journal, other, book, proceedings), whatever the year.
+# For anyone else, add  mentees = {Surname}  to that publication in publications.bib.
+always_underline:
+  - Dean, Silas
+  - Georgiou, Nikos
+  - Cerrone, Ciro
+  - Chauveau, Denovan
+  - Ali, Mubashir

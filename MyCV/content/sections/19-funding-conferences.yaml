@@ -1,0 +1,37 @@
+# Section of the long CV (19-funding-conferences.yaml).
+# Every text field is either one string (used for both languages) or
+#   en: English text
+#   it: Italian text
+# Formatting: **bold**, *italic*, __underline__, [link text](https://...), new line = line break.
+# No LaTeX needed: characters like & % _ € are handled automatically.
+# Newest entries go at the top. `./cv add` inserts a new entry here for you.
+
+title:
+  en: Funds for Conferences and Workshops
+  it: Finanziamenti per conferenze e workshops
+intro:
+  en: I have played a significant role in organizing conferences and workshops, directly managing funds provided by various associations and institutions to cover expenses and support the participation of young scientists and scientists from low-income or developing countries. I have contributed to grant writing and the management of funds.
+  it: Ho avuto un ruolo significativo nell'organizzazione di conferenze e workshop, gestendo direttamente i fondi forniti da varie associazioni e istituzioni. Questi fondi sono stati utilizzati per coprire le spese e supportare la partecipazione di giovani scienziati e scienziati provenienti da paesi a basso reddito o paesi in via di sviluppo.
+
+entries:
+
+  - title: INQUA and PAGES
+    subtitle: PALSEA
+    when: 2018 to 2022
+    text:
+      en: '**Amount: ~45 Thousand €.** Funding awarded by the International Union of Quaternary Sciences (INQUA) and Past Global Changes (PAGES) for meetings of the PALSEA network.'
+      it: '**Totale: ~45 Mila €.** Finanziamenti dalla International Union of Quaternary Sciences (INQUA) e dall''Organizzazione Past Global Changes (PAGES) per i meetings del network PALSEA.'
+
+  - title: EGU
+    subtitle: CoChe
+    when: 2018 to 2022
+    text:
+      en: '**Amount: 5 Thousand €.** Funding awarded by the European Geosciences Union for the "Coastal Change and Evolution" (CoChe) training school.'
+      it: '**Totale: 5 Mila €.** Finanziamento dalla European Geosciences Union per la summer school "Coastal Change and Evolution" (CoChe).'
+
+  - title: INQUA
+    subtitle: MEDFLOOD and MOPP
+    when: 2012 to 2018
+    text:
+      en: '**Amount: ~4 Thousand € per year.** Funding awarded by the International Union for Quaternary Sciences for the "MEDFLOOD" and "MOPP" working groups.'
+      it: '**Totale: ~4 Mila € per anno.** Finanziamenti dalla International Union for Quaternary Sciences (INQUA) per i meeting dei progetti "MEDFLOOD" e "MOPP".'

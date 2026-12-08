@@ -1,0 +1,51 @@
+# Section of the long CV (09-invited-talks.yaml).
+# Every text field is either one string (used for both languages) or
+#   en: English text
+#   it: Italian text
+# Formatting: **bold**, *italic*, __underline__, [link text](https://...), new line = line break.
+# No LaTeX needed: characters like & % _ € are handled automatically.
+# Newest entries go at the top. `./cv add` inserts a new entry here for you.
+
+title:
+  en: Invited seminars and talks
+  it: Seminari e Conferenze ad Invito
+intro:
+  en: In addition to my teaching responsibilities, I am frequently invited to present my research at university seminars and international conferences. Below is a list of the most significant talks I have given over the years.
+  it: Oltre alle mie responsabilità didattiche, sono frequentemente invitato a presentare la mia ricerca in seminari universitari e conferenze internazionali. Di seguito, un elenco delle presentazioni più significative che ho tenuto negli anni.
+
+lists:
+  - items:
+      - label: '2023'
+        text: University of Genoa (IT).
+      - label: '2023'
+        text: QUIGS workshop (Online).
+      - label: '2022'
+        text: ECORD Summer School 2022 (DE).
+      - label: '2021'
+        text: Ca’ Foscari University of Venice (IT).
+      - label: '2019'
+        text: PAGES ECN grant-writing workshop, Prague (CZ).
+      - label: '2018'
+        text: Ca’ Foscari University of Venice (IT).
+      - label: '2018'
+        text: Durham University (UK).
+      - label: '2018'
+        text: CEREGE, Université Aix-Marseille (FR).
+      - label: '2017'
+        text: Bonn University (DE).
+      - label: '2017'
+        text: University of Cambridge (UK).
+      - label: '2017'
+        text: Université de Bretagne Occidentale, Brest (FR).
+      - label: '2017'
+        text: University of Genoa (IT).
+      - label: '2016'
+        text: American Geophysical Union, San Francisco (USA).
+      - label: '2015'
+        text: LDEO, Columbia University (USA).
+      - label: '2013'
+        text: University of Bremen (DE).
+      - label: '2012'
+        text: Rice University, Houston (USA).
+      - label: '2008'
+        text: Université du Sud Toulon-Var (FR).

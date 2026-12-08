@@ -1,0 +1,30 @@
+# Section of the long CV (15-research-assistants.yaml).
+# Every text field is either one string (used for both languages) or
+#   en: English text
+#   it: Italian text
+# Formatting: **bold**, *italic*, __underline__, [link text](https://...), new line = line break.
+# No LaTeX needed: characters like & % _ € are handled automatically.
+# Newest entries go at the top. `./cv add` inserts a new entry here for you.
+
+title: Research assistants
+compact: true   # smaller headings, tighter spacing
+intro:
+  en: I supervised a research assistant (post-MSc) who worked in my group as researcher giving technical support.
+  it: Ho supervisionato un research assistant (post-laurea), che ha lavorato nel mio gruppo come tecnico ricercatore di supporto alla ricerca.
+
+entries:
+
+  - title: Alexander Janßen
+    subtitle: Universität Bremen
+    when: 2015 to 2016
+    details:
+      - label:
+          en: Activity
+          it: Tema di ricerca
+        text:
+          en: Technical support to research activities, mostly through Geographic Information Systems.
+          it: Supporto alla ricerca su tematiche Geographic Information Systems.
+      - label:
+          en: Current position
+          it: Posizione attuale
+        text: Software engineer at ORTEC GmbH.

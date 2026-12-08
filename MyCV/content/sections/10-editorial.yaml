@@ -1,0 +1,79 @@
+# Section of the long CV (10-editorial.yaml).
+# Every text field is either one string (used for both languages) or
+#   en: English text
+#   it: Italian text
+# Formatting: **bold**, *italic*, __underline__, [link text](https://...), new line = line break.
+# No LaTeX needed: characters like & % _ € are handled automatically.
+# Newest entries go at the top. `./cv add` inserts a new entry here for you.
+
+title:
+  en: Editorial Roles
+  it: Ruoli editoriali
+new_page: true
+intro:
+  en: Throughout my career, I have served in various editorial roles.
+  it: Nel corso della mia carriera, ho ricoperto vari ruoli come editore di riviste scientifiche.
+
+entries:
+
+  - title: Earth System Science Data
+    subtitle: Editor
+    when: 2022 to 2026-09
+    text:
+      en: I served as an editor for *Earth System Science Data*, an open-access journal published by Copernicus. The journal has a 2022 impact factor of 11.4. In this role, I have edited 15 manuscripts.
+      it: Sono stato editor per *Earth System Science Data*, una rivista open access pubblicata da Copernicus. La rivista ha un impact factor (2022) di 11.4. In questo ruolo, ho curato 15 manoscritti.
+    short: editorial
+
+  - title: Climate of the Past
+    subtitle: Editor
+    when: 2022 to 2026-09
+    text:
+      en: I served as an editor for *Climate of the Past*, an open-access journal published by Copernicus. The journal has a 2022 impact factor of 4.3. In this role, I have edited 21 manuscripts.
+      it: Sono stato editor per *Climate of the Past*, una rivista open access pubblicata da Copernicus. La rivista ha un impact factor (2022) di 4.3. In questo ruolo, ho curato 21 manoscritti.
+    short: editorial
+
+  - title: UAVs in Environmental Sciences
+    subtitle:
+      en: Book Editor
+      it: Editor
+    when: 2019 to 2022
+    text:
+      en: I was one of the editors for the open-access textbook *"UAVs in Environmental Sciences"*, published by Wissenschaftliche Buchgesellschaft (WBG).
+      it: Sono stato uno degli editori del libro di testo open access *"UAVs in Environmental Sciences"*, pubblicato da Wissenschaftliche Buchgesellschaft (WBG).
+    short: editorial
+
+  - title: Earth System Science Data
+    subtitle:
+      en: Special Issue Editor
+      it: Editor di Special Issue
+    when: 2019 to 2022
+    text:
+      en: I was an editor for the *Earth System Science Data* Special Issue titled *"The World Atlas of Last Interglacial Shorelines"*.
+      it: Sono stato editor per la Special Issue di *Earth System Science Data* intitolata *"The World Atlas of Last Interglacial Shorelines"*.
+    short: editorial
+
+  - title: Quaternary Science Reviews
+    subtitle:
+      en: Special Issue Editor
+      it: Editor di Special Issue
+    when: 2017 to 2018
+    text:
+      en: I was an editor for the *Quaternary Science Reviews* Special Issue titled *"Inception of a Global Atlas of Sea Levels since the Last Glacial Maximum"*. Quaternary Science Reviews is a journal published by Elsevier and has a 2022 impact factor of 4.
+      it: Sono stato editor per la Special Issue di *Quaternary Science Reviews* intitolata *"Inception of a Global Atlas of Sea Levels since the Last Glacial Maximum"*. Quaternary Science Reviews è una rivista pubblicata da Elsevier e ha un impact factor (2022) di 4.
+    short: editorial
+
+  - title: Alpine and Mediterranean Quaternary
+    subtitle: Editor
+    when: 2013 to 2017
+    text:
+      en: I was an editor for *Alpine and Mediterranean Quaternary*, the journal of the Italian Association for Quaternary Studies (AIQUA).
+      it: Sono stato editor per *Alpine and Mediterranean Quaternary*, la rivista dell'Associazione Italiana per lo Studio del Quaternario (AIQUA).
+    short: editorial
+
+  - title: Quaternary Perspectives
+    subtitle: Editor
+    when: 2013 to 2014
+    text:
+      en: I was an editor for *Quaternary Perspectives*, the newsletter of INQUA, the International Union for Quaternary Sciences.
+      it: Sono stato editor per *Quaternary Perspectives*, la newsletter della International Union for Quaternary Sciences (INQUA).
+    short: editorial

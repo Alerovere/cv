@@ -1,0 +1,44 @@
+# Section of the long CV (04-other-positions.yaml).
+# Every text field is either one string (used for both languages) or
+#   en: English text
+#   it: Italian text
+# Formatting: **bold**, *italic*, __underline__, [link text](https://...), new line = line break.
+# No LaTeX needed: characters like & % _ € are handled automatically.
+# Newest entries go at the top. `./cv add` inserts a new entry here for you.
+
+title:
+  en: Other Academic Positions
+  it: Altre Posizioni di Ricerca o Insegnamento
+intro:
+  en: In addition to my principal academic work positions, I have held several appointments as adjunct faculty.
+  it: Oltre alle mie posizioni di lavoro accademiche principali, ho ricoperto diversi incarichi come 'faculty adjunct'.
+
+entries:
+
+  - title: Universität Bremen
+    subtitle:
+      en: Honorary Professor
+      it: Professore Onorario
+    when: 2024-03 to present
+    text:
+      en: I have been conferred the title of Honorary Professor by a committee nominated by the University of Bremen. This appointment involves active participation in teaching and collaborative research activities.
+      it: l'Universitá di Brema mi ha conferito il titolo di *"Professore Onorario"*. Questo incarico implica una partecipazione attiva nelle attività di insegnamento e ricerca.
+    short: honorary
+
+  - title: MARUM - Universität Bremen
+    subtitle:
+      en: External Member
+      it: Membro Esterno
+    when: 2021-10 to present
+    text:
+      en: As an external member at MARUM, I am expected to actively engage in research activities within the designated cluster, dedicating time to project meetings, participating in thesis committees, and fulfilling similar commitments.
+      it: Come membro esterno del MARUM, mi si richiede di partecipare attivamente nelle attività di ricerca all'interno del cluster designato, dedicando tempo a riunioni di progetto. e partecipando a comitati di tesi.
+    short: honorary
+
+  - title: LDEO - Columbia University
+    subtitle: Adjunct Research Scientist
+    when: 2014-04 to 2021-08
+    text:
+      en: As an adjunct research scientist at LDEO, my role involved engaging in research activities at the Observatory while maintaining my primary affiliation with another institution.
+      it: Come *Adjunct Research Scientist* presso il Lamont-Doherty Earth Observatory della Columbia University, il mio ruolo prevedeva la partecipazione alle attività di ricerca, mantenendo al contempo la mia affiliazione primaria con un'altra istituzione.
+    short: honorary

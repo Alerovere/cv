@@ -1,0 +1,72 @@
+# Section of the long CV (07-conference-committees.yaml).
+# Every text field is either one string (used for both languages) or
+#   en: English text
+#   it: Italian text
+# Formatting: **bold**, *italic*, __underline__, [link text](https://...), new line = line break.
+# No LaTeX needed: characters like & % _ € are handled automatically.
+# Newest entries go at the top. `./cv add` inserts a new entry here for you.
+
+title:
+  en: Scientific Committees of conferences
+  it: Organizzazione di conferenze e workshops
+intro:
+  en: Throughout my career, I have actively organized meetings and proposed sessions for international conferences. Below is a list of conferences and workshops where I served on the organizing committee, or took on the role of session organizer, convener, or chair.
+  it: Nel corso della mia carriera, ho attivamente organizzato workshops e proposto sessioni per conferenze internazionali. Di seguito è riportato un elenco di conferenze e workshop in cui ho fatto parte del comitato organizzatore, o ho assunto il ruolo di organizzatore di sessioni, moderatore o chair.
+
+lists:
+  - title:
+      en: Member of scientific and organisation committees
+      it: Membro del comitato scientifico o organizzatore
+    items:
+      - label: '2027'
+        text:
+          en: CSRCC International Summer School 2027, Venice (IT). Member of the scientific and organising committee.
+          it: CSRCC International Summer School 2027, Venezia. Membro del comitato scientifico e organizzativo.
+      - label: '2026'
+        text:
+          en: 'CSRCC International Summer School "Climate Change in Coastal Areas: Hot Topics, Future Projections, Impacts", San Servolo, Venice (IT).'
+          it: 'CSRCC International Summer School "Climate Change in Coastal Areas: Hot Topics, Future Projections, Impacts", San Servolo, Venezia.'
+      - label: '2025'
+        text:
+          en: '"2100: Living on the Water", Venice (IT) - a three-part event: Summer School "Living on the Water Towards 2100", conference on the Last Interglacial and annual PALSEA-ONSEA meeting.'
+          it: '"2100: Living on the Water", Venezia - trittico di eventi: Summer School "Living on the Water Towards 2100", conferenza sull''Ultimo Interglaciale e meeting annuale PALSEA-ONSEA.'
+      - label: '2024'
+        text:
+          en: AIGeo-IAG meeting at Ca' Foscari, Venice (IT) - X Italian Young Geomorphologists' Days, III IAG International Young Geomorphologists Meeting and AIGeo General Assembly.
+          it: Meeting AIGeo-IAG a Ca' Foscari, Venezia - X Giornate dei Giovani Geomorfologi Italiani, III IAG International Young Geomorphologists Meeting e Assemblea dei Soci AIGeo.
+      - label: '2022'
+        text: PALSEA annual meeting, Singapore.
+      - label: '2021'
+        text: Webinar series by PALSEA, WCRP (sea level), IAG, and SERCE.
+      - label: '2020'
+        text: '"PALSEA Express" online workshop.'
+      - label: '2019'
+        text: CoChE Summer school. Coastal Changes and Evolution. Oristano (IT).
+      - label: '2019'
+        text: PALSEA workshop "Using ecological and chronological data to improve proxy-based paleo sea level reconstructions", Dublin (IE).
+      - label: '2017'
+        text: PALSEA-QUIGS meeting on “Climate, ice sheets and sea level during past interglacial periods”. Galloway, New Jersey (USA)
+      - label: '2012'
+        text: Annual MEDFLOOD workshop, Rome (IT).
+      - label: '2014'
+        text: Annual MEDFLOOD workshop, Haifa (IL).
+      - label: '2016'
+        text: Annual MEDFLOOD workshop, Bremen (DE)
+      - label: '2013'
+        text: Organizer of the bi-weekly seminar at Lamont Doherty Earth Observatory, Biology and Paleo Environment Division
+  - title:
+      en: Session organiser, convener or chair
+      it: Organizzatore di sessione, convener o session chair
+    items:
+      - label: 2025-2026
+        text: 'EGU General Assembly. Sessions GM3.8 (2025) and GM8.4 (2026): "Reconstruction of Quaternary Sea Level Changes: proxies and processes from past interglacials" (co-convener).'
+      - label: '2023'
+        text: 'Rome INQUA conference. Session 89: "Cenozoic sea-level indicators and ice sheet constraints to global sea-level change".'
+      - label: '2022'
+        text: 'PAGES Open Science Meeting. Session: "Last Interglacial".'
+      - label: '2019'
+        text: 'American Geophysical Union 2019. Session PP23A: "Centennial Session: One Hundred Years of Ice Sheet and Sea Level Science".'
+      - label: '2017'
+        text: 'GeoBremen conference. Session: "Coastal depositional environments & processes"'
+      - label: '2015'
+        text: 'American Geophysical Union 2015. Session PP11E: "Sea Levels and Ice Sheets during Past Warm Periods: Looking to the Past to Understand the Future".'

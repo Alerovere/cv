@@ -1,0 +1,170 @@
+# Section of the long CV (12-teaching.yaml).
+# Every text field is either one string (used for both languages) or
+#   en: English text
+#   it: Italian text
+# Formatting: **bold**, *italic*, __underline__, [link text](https://...), new line = line break.
+# No LaTeX needed: characters like & % _ € are handled automatically.
+# Newest entries go at the top. `./cv add` inserts a new entry here for you.
+
+title:
+  en: Teaching
+  it: Incarichi di insegnamento
+new_page: true
+intro:
+  en: I have been active in teaching at several universities, both in Italy and abroad. Hereafter, a list of the courses I gave over the years. I include overall course evaluations for all courses and years for which they are available.
+  it: Sono stato attivo nell'insegnamento in diverse università, sia in Italia che all'estero. Di seguito un elenco dei corsi che ho tenuto negli anni. Includo le valutazioni complessive dei corsi per tutti i corsi e gli anni per cui sono disponibili.
+
+entries:
+
+  - title: Università Ca' Foscari Venezia (MSc)
+    subtitle:
+      en: Coastal geological processes and risks
+      it: Processi e rischi geologici costieri
+    text:
+      en: |-
+        This course is part of the MSc program in Environmental Sciences, curriculum *"Natural capital and ecosystem services"*. It offers 6 ECTS credits, amounting to a total of 48 hours. The course was taught in every academic year from 2023/2024 to 2026/2027 and (under a slightly different name but with the same content) in 2022/2023.
+        **Students evaluations**: 2022/2023: 9.55/10 (for both lectures and laboratory).
+      it: |-
+        Questo corso fa parte del programma di laurea magistrale in Scienze Ambientali (GEO/04), curriculum *"Capitale naturale e servizi ecosistemici"*. Offre 6 CFU, per un totale di 48 ore. Il corso è stato tenuto in ogni anno accademico dal 2023/2024 al 2026/2027 e (sotto un nome leggermente diverso ma con gli stessi contenuti) nel 2022/2023.
+        **Valutazioni degli studenti**: 2022/2023: 9,55/10 (per lezioni e laboratorio).
+
+  - title: Università Ca' Foscari Venezia (BSc)
+    subtitle:
+      en: Physical geography and geomorphology
+      it: Geografia fisica e geomorfologia
+    text:
+      en: |-
+        This course is part of the BSc program in Environmental Sciences (Subject: GEO/04). It offers 6 ECTS credits, amounting to a total of 48 hours. The course was taught in every academic year from 2023/2024 to 2026/2027 and (under different names but with the same content) in 2022/2023 and 2021/2022 (this year the course was 6 credits, but 60 hours).
+        **Students evaluations**:
+        2021/2022: 8.88/10 (lectures) - 8.74/10 (laboratory) | 2022/2023: 8.40/10 (lectures) - 8.03/10 (laboratory).
+      it: |-
+        Questo corso fa parte del programma di laurea triennale in Scienze Ambientali (GEO/04). Offre 6 CFU, per un totale di 48 ore. Il corso è stato tenuto in ogni anno accademico dal 2023/2024 al 2026/2027 e (sotto nomi diversi ma con gli stessi contenuti) nel 2022/2023 e 2021/2022 (nel 2021/2022 il corso era di 6 crediti, ma 60 ore).
+        **Valutazioni degli studenti**:
+        2021/2022: 8,88/10 (lezioni) - 8,74/10 (laboratorio) |
+        2022/2023: 8,40/10 (lezioni) - 8,03/10 (laboratorio).
+
+  - title: Università Ca' Foscari Venezia (MSc)
+    subtitle: Environmental geology
+    text:
+      en: This course is part of the MSc program in Environmental Engineering for the Green Transition. It offers 9 ECTS credits. It is taught from the academic year 2026/2027.
+      it: Questo corso fa parte del programma di laurea magistrale in Environmental Engineering for the Green Transition. Offre 9 CFU. Il corso è tenuto dall'anno accademico 2026/2027.
+
+  - title: Università Ca' Foscari Venezia (MSc)
+    subtitle: Interdisciplinary case study
+    text:
+      en: This course is part of the MSc program in Environmental Sciences. It offers 6 ECTS credits. It is taught from the academic year 2026/2027.
+      it: Questo corso fa parte del programma di laurea magistrale in Scienze Ambientali. Offre 6 CFU. Il corso è tenuto dall'anno accademico 2026/2027.
+
+  - title: Università Ca' Foscari Venezia (MSc)
+    subtitle:
+      en: Field laboratory B
+      it: Laboratorio in campo - B
+    text:
+      en: This course is part of the MSc program in Environmental Sciences. It offers 6 ECTS credits. It was taught in the academic year 2025/2026.
+      it: Questo corso fa parte del programma di laurea magistrale in Scienze Ambientali. Offre 6 CFU. Il corso è stato tenuto nell'anno accademico 2025/2026.
+
+  - title: Università Ca' Foscari Venezia (BSc)
+    subtitle:
+      en: Survey methods using remotely piloted aircraft systems in environmental sciences
+      it: Metodi di rilevamento tramite sistemi aeromobili a pilotaggio remoto nelle scienze ambientali
+    text:
+      en: This course is part of the BSc program in Environmental Sciences. It offers 6 ECTS credits. It was taught in the academic year 2025/2026.
+      it: Questo corso fa parte del programma di laurea triennale in Scienze Ambientali. Offre 6 CFU. Il corso è stato tenuto nell'anno accademico 2025/2026.
+
+  - title: Università Ca' Foscari Venezia (BSc)
+    subtitle:
+      en: Fundamentals of GIS and Python for environmental sciences
+      it: Fondamenti di GIS e Python per le scienze ambientali
+    text:
+      en: This course is part of the BSc program in Environmental Sciences. I teach 1 ECTS credit of the course, from the academic year 2026/2027.
+      it: Questo corso fa parte del programma di laurea triennale in Scienze Ambientali. Tengo 1 CFU del corso dall'anno accademico 2026/2027.
+
+  - title: Universität Bremen (BSc)
+    subtitle: 'Clastic sedimentology: coastal and shelf dynamics'
+    text:
+      en: This was a course in the BSc program in Geosciences. The entire course is 2 SWS (Semesterwochenstunden), and was split between three teachers. I usually taught three 2-hour lectures in this course, and supervised part of the exams. The course was held from 2018 to 2021.
+      it: Questo era un corso nel programma di laurea triennale in Geoscienze. L'intero corso comprende 2 SWS (ore settimanali per semestre), ed era diviso tra tre insegnanti. Di solito ho tenuto tre lezioni di 2 ore in questo corso, e ho supervisionato parte degli esami. Il corso si è svolto dal 2018 al 2021.
+
+  - title: Università degli Studi di Genova (MSc)
+    subtitle:
+      en: ERASMUS teaching mobility
+      it: Mobilità didattica ERASMUS
+    text:
+      en: In 2018, I taught 8 hours as part of a teaching exchange between the University of Bremen and the Engineering department (DITEN) at the University of Genoa.
+      it: Nel 2018, ho insegnato 8 ore come parte di uno scambio didattico tra l'Università di Brema e il dipartimento di Ingegneria (DITEN) dell'Università di Genova.
+
+  - title: Universität Bremen (Ph.D.)
+    subtitle: Paleo sea level changes
+    text:
+      en: 'I taught an 8-hour course titled "Paleo Sea Level Changes: Eustasy, Tectonics, Isostasy" at the Bremen International Graduate School for Marine Sciences - GLOMAR. The course, under slightly different titles but with similar content, was held in 2018, 2016, and 2014.'
+      it: 'Ho tenuto un corso di 8 ore intitolato *"Paleo sea level changes: Eustasy, Isostasy, Tectonics"* presso la Bremen International Graduate School for Marine Sciences - GLOMAR. Il corso, sotto titoli leggermente diversi ma con contenuti simili, si è tenuto nel 2018, 2016 e 2014.'
+
+  - title: Universität Bremen (BSc)
+    subtitle: Geographic Information Systems
+    text:
+      en: |-
+        This was a course in the BSc program in Geosciences. The entire course is 3 SWS (Semesterwochenstunden), and I co-led the course with another colleague. The course was held in 2017 and 2020.
+        **Students evaluations**: 2017: 1.81 ± 0.68 (where 1= Very good and 5 = Insufficient)
+      it: |-
+        Questo era un corso nel programma di laurea triennale in Geoscienze. L'intero corso comprende 3 SWS (ore settimanali per semestre), e l'ho co-diretto con un altro collega. Il corso si è tenuto nel 2017 e 2020.
+        **Valutazioni degli studenti**: 2017: 1,81 ± 0,68 (dove 1= Eccellente e 5 = Insufficiente)
+
+  - title: Universität Bremen (BSc)
+    subtitle: Marine Geological Project
+    text:
+      en: This was a field course held in 2017 within the BSc program in Geosciences, to which I participated as assistant teacher. The course lasted three days, and was held on the island of Helgoland (Northern Germany).
+      it: Questo era un corso sul campo tenuto nel 2017 nel programma di laurea triennale in Geoscienze, al quale ho partecipato in co-docenza. Il corso è durato tre giorni, e si è svolto sull'isola di Helgoland (Germania settentrionale).
+
+  - title: Universität Bremen (MSc)
+    subtitle: Field course Coastal Changes
+    text:
+      en: |-
+        This was a field course I led in the MSc program in Marine Geosciences, coordinating two other instructors. This one-week course, held in Italy, was organised as a practical field study and took place in 2017, 2018, and 2019.
+        **Students evaluations**: 2018: 1.21 ± 0.43 (where 1= Very good and 5 = Insufficient)
+      it: |-
+        Questo era un corso sul campo che ho diretto nel programma di laurea magistrale in Geoscienze Marine, coordinando altri due docenti. Questo corso di una settimana, tenuto in Italia, era organizzato come studio pratico sul campo e si è svolto nel 2017, 2018 e 2019.
+        **Valutazioni degli studenti**:
+        2018: 1,21 ± 0,43 (dove 1= Eccellente e 5 = Insufficiente)
+
+  - title: Universität Bremen (BSc)
+    subtitle: Field course carbonate sedimentology
+    text:
+      en: This was a field course held in 2014 within the BSc program in Geosciences, to which I participated as assistant teacher. The course lasted five days, and was held on the island of Mallorca (Spain).
+      it: Questo era un corso sul campo tenuto nel 2014 nel programma di laurea triennale in Geoscienze, al quale ho partecipato in co-docenza. Il corso è durato cinque giorni, e si è svolto sull'isola di Mallorca (Spagna).
+
+  - title: Università degli Studi di Genova
+    subtitle:
+      en: Seminars as teaching assistant
+      it: Lezioni e Seminari
+    text:
+      en: During my masters and Ph.D. at the University of Genoa, I contributed to teaching activities within master and Ph.D. courses. These are listed below.
+      it: Durante il mio master e dottorato all'Università di Genova ho contribuito alle attività didattiche nei corsi di master e dottorato con lezioni e seminari ad hoc, elencati di seguito.
+    details:
+      - label: '2011'
+        text:
+          en: Use of GIS in the assessment of coastal and marine landscapes (MSc, 6 hours)
+          it: Uso dei GIS nella valutazione dei paesaggi costieri e marini (Laurea Magistrale, 6 ore)
+      - label: '2011'
+        text:
+          en: Geomorphology in marine environmental sciences (Ph.D, 6 hours)
+          it: Geomorfologia nelle scienze ambientali marine (Dottorato, 6 ore)
+      - label: '2008'
+        text:
+          en: Geomorphological heritage in Marine Protected Areas (MSc, 2 hours)
+          it: Patrimonio geomorfologico nelle Aree Marine Protette (Laurea Magistrale, 2 ore)
+      - label: '2007'
+        text:
+          en: Geomorphological heritage in Marine Protected Areas (MSc, 2 hours)
+          it: Patrimonio geomorfologico nelle Aree Marine Protette (Laurea Magistrale, 2 ore)
+      - label: '2005'
+        text:
+          en: Seafloor characterisation of Arguineguin, Gran Canary, Spain (BSc, 2 hours)
+          it: Caratterizzazione dei fondali di Arguineguin, Gran Canaria, Spagna (Laurea Triennale, 2 ore)
+      - label: '2005'
+        text:
+          en: Geomorphological and sedimentological outlines of the future MPA of Bergeggi (BSc, 2 hours)
+          it: Contorni geomorfologici e sedimentologici della futura AMP di Bergeggi (Laurea Triennale, 2 ore)
+      - label: '2005'
+        text:
+          en: Seafloor characterisation of Arguineguin, Gran Canary, Spain (BSc, 2 hours)
+          it: Caratterizzazione dei fondali di Arguineguin, Gran Canaria, Spagna (Laurea Triennale, 2 ore)

@@ -1,0 +1,38 @@
+# Section of the long CV (11-reviewer.yaml).
+# Every text field is either one string (used for both languages) or
+#   en: English text
+#   it: Italian text
+# Formatting: **bold**, *italic*, __underline__, [link text](https://...), new line = line break.
+# No LaTeX needed: characters like & % _ € are handled automatically.
+# Newest entries go at the top. `./cv add` inserts a new entry here for you.
+
+title:
+  en: Reviewer Roles
+  it: Ruoli di Revisore
+intro:
+  en: Throughout my career, I have served as a reviewer for several manuscripts and proposals.
+  it: Nel corso della mia carriera, sono stato revisore di diversi manoscritti e progetti di ricerca.
+
+entries:
+
+  - title:
+      en: Various Journals
+      it: Varie Riviste
+    subtitle:
+      en: Manuscript Reviewer
+      it: Revisore di Manoscritti
+    when: since 2021
+    text:
+      en: I have reviewed nearly 70 manuscripts submitted to international journals, including *Nature*, *Nature Geoscience*, and *Nature Communications*.
+      it: Ho esaminato circa 70 manoscritti inviati a riviste internazionali, tra cui *Nature*, *Nature Geoscience* e *Nature Communications*.
+
+  - title:
+      en: Various Funding Agencies
+      it: Varie Agenzie di Finanziamento
+    subtitle:
+      en: Proposal Reviewer
+      it: Revisore di Proposte
+    when: since 2021
+    text:
+      en: I have reviewed research proposals for various funding agencies, including the *Swiss Science Foundation*, *Humboldt Foundation*, *Israel Science Foundation*, *The Petroleum Research Fund (American Chemical Society)*, University of Singapore, and *National Geographic Society*.
+      it: Ho revisionato proposte di ricerca per diverse agenzie di finanziamento, tra cui la *Swiss Science Foundation*, la *Humboldt Foundation*, l'*Israel Science Foundation*, il *Petroleum Research Fund (American Chemical Society)*, l'Università di Singapore e la *National Geographic Society*.

@@ -1,0 +1,156 @@
+% Layout of the short CV. Text comes from content/short-cv.yaml and the tagged entries; edit only for styling.
+\documentclass[%singlesided,
+               doublesided,
+               paper=a4,
+               fontsize=10pt
+              ]{my-resume}
+
+%% PUBLICATION LIST
+
+\usepackage[backend=biber,style=apa,sorting=ydnt,uniquename=false,isbn=false,maxbibnames=99,url=false,giveninits=true,eprint=false]{biblatex}
+\AtEveryBibitem{\clearfield{note}}
+\DeclareFieldFormat{apacase}{#1}
+\addbibresource{selected-publications.bib}
+
+\usepackage{url}
+\setlength{\emergencystretch}{2em}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% set geometry
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\setlength\highlightwidth{8cm}
+\setlength\headerheight{4cm}            % note that margintop gets added to this value, i.e. the header bar is 5cm
+\setlength\marginleft{1cm}
+\setlength\marginright{\marginleft}      % needs to be 1.5 times to be actually equal. why?
+\setlength\margintop{1cm}
+\setlength\marginbottom{1cm}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% FONTS
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\RequirePackage{fontspec}
+\setmainfont{Carlito}[
+  Extension=.ttf,
+  UprightFont=*-Regular,
+  BoldFont=*-Bold,
+  ItalicFont=*-Italic,
+  BoldItalicFont=*-BoldItalic
+]
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% COLORS
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\colorlet{highlightbarcolor}{lightgray}
+\colorlet{headerbarcolor}{black}
+
+\colorlet{headerfontcolor}{white}
+\colorlet{accent}{awesome-skyblue}
+\colorlet{heading}{black}
+\colorlet{emphasis}{black}
+\colorlet{body}{black}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% set document
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\begin{document}
+
+
+\name{@@profile.full_name@@}
+\tagline{@@tagline@@}
+\photo[round]{portrait.jpg}{\dimexpr \headerheight-\marginbottom}   % make photo exactly match the header with margintop/marginright/marginbottom as margin
+
+\makeheader
+
+\highlightbar{
+    \section[\faInfoCircle]{About me}
+{\normalsize @@about@@}
+
+
+    \section[\faEnvelopeO]{Contact}
+@@contact@@
+
+
+    \section[\faShareAlt]{Social}
+@@social@@
+
+    \section[\faBriefcase]{Honorary positions}
+@@short.honorary@@
+
+    \section[\faPlane]{Visiting periods}
+@@visiting@@
+    }
+\mainbar{
+    \section[\faGears]{Work history}
+@@short.work@@
+    \section[\faMortarBoard]{Education}
+@@short.education@@
+\section[\faSlideshare]{Teaching}
+{\normalsize @@teaching@@}
+
+\bigskip
+
+\section[\faGroup]{Mentoring and supervision}
+{\normalsize @@mentoring@@}
+}
+\makebody                  
+\clearpage
+
+\pagestyle{highlightmain}
+
+% The highlightbar needs to be filled to display mainbar contents correctly in singlesised mode
+% For an empty highlightbar, fill with empty space
+\highlightbar{
+
+\section[\faGraduationCap]{Research}
+{\small @@research@@} \\ \\
+\includegraphics[width=\columnwidth]{research-areas.png}
+
+
+
+     \section[\faBook]{Publications}
+@@short.publications@@
+     \smallskip
+
+    \section[\faUnlock]{Open data}
+@@open_data@@
+}
+
+\mainbar{  
+
+\section[\faEuro]{Funding}
+{\normalsize @@funding@@
+}
+
+\section[\faInstitution]{Academic service}
+\subsection{Academic service}
+@@short.service@@
+\subsection{Editor / reviewer roles}
+@@short.editorial@@
+
+\subsection{Conferences, workshops and convened sessions}
+@@conferences@@
+
+    
+}      
+\makebody
+
+\clearpage
+
+\pagestyle{empty}
+
+\nocite{*}
+\section[\faBook]{Selected publications}
+Authors mentored at the time of publication are \underline{underlined}. The full publication list accompanies the long CV.
+
+\printbibliography[heading=none]
+
+\end{document}
+

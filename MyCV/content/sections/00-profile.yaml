@@ -1,0 +1,16 @@
+# Short profile at the top of the long CV (first page, before Academic Qualifications).
+# Placeholders update automatically: {{count:postdocs}} {{count:phd-students}} {{count:theses}} = entries in those sections,
+# {{pubs:journal}} = number of journal articles in publications.bib (also other, book, proceedings, dataset, presentation).
+
+title:
+  en: Profile
+  it: Profilo
+intro:
+  en: |-
+    I am Full Professor of Physical Geography and Geomorphology at Ca' Foscari University of Venice, where I also serve as **Vice-Rector for Communication**. I study coastal dynamics and sea-level changes over timescales from decades to millions of years.
+    I led the **ERC Starting Grant WARMCOASTS** and I am PI of the **ERC Proof of Concept MARINA**. I was a contributing author to the **IPCC Sixth Assessment Report** and I am President of the **INQUA Coastal and Marine Processes Commission**.
+    I have published **{{pubs:journal}} articles in international journals** and mentored {{count:postdocs}} postdoctoral researchers, {{count:phd-students}} doctoral students and {{count:theses}} BSc and MSc students.
+  it: |-
+    Sono Professore Ordinario di Geografia Fisica e Geomorfologia all'Università Ca' Foscari Venezia, dove sono anche **Prorettore alla Comunicazione**. Studio la dinamica costiera e le variazioni del livello del mare su scale temporali che vanno dai decenni ai milioni di anni.
+    Ho guidato l'**ERC Starting Grant WARMCOASTS** e sono PI dell'**ERC Proof of Concept MARINA**. Sono stato contributing author del **Sesto Rapporto di Valutazione dell'IPCC** e sono Presidente della **INQUA Coastal and Marine Processes Commission**.
+    Ho pubblicato **{{pubs:journal}} articoli su riviste internazionali** e ho supervisionato {{count:postdocs}} ricercatori post-dottorato, {{count:phd-students}} dottorandi e {{count:theses}} studenti di laurea triennale e magistrale.

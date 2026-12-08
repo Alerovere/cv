@@ -1,0 +1,23 @@
+# Section of the long CV (08-other-roles.yaml).
+# Every text field is either one string (used for both languages) or
+#   en: English text
+#   it: Italian text
+# Formatting: **bold**, *italic*, __underline__, [link text](https://...), new line = line break.
+# No LaTeX needed: characters like & % _ € are handled automatically.
+# Newest entries go at the top. `./cv add` inserts a new entry here for you.
+
+title:
+  en: Other Relevant Scientific Roles
+  it: Altri Ruoli Scientifici di rilievo
+
+entries:
+
+  - title: IPCC AR6
+    subtitle:
+      en: Contributing Author
+      it: Contributing author
+    when: '2022'
+    text:
+      en: I was a contributing author for the Intergovernmental Panel on Climate Change (IPCC) Sixth Assessment Report (AR6), contributing to Chapters 2 and 9 of Working Group 1. As a contributing author, I provided technical information, including text, graphs, and data, for integration into the draft sections.
+      it: Sono stato *"contributing author"* per il Sesto Rapporto di Valutazione (AR6) dell'Intergovernmental Panel on Climate Change (IPCC), contribuendo ai Capitoli 2 e 9 del Gruppo di lavoro 1. Come contributing author, ho fornito informazioni tecniche, inclusi testi, grafici e dati, per l'integrazione nelle sezioni della bozza.
+    short: service

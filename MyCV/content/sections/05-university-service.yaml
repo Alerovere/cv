@@ -1,0 +1,80 @@
+# Section of the long CV (05-university-service.yaml).
+# Every text field is either one string (used for both languages) or
+#   en: English text
+#   it: Italian text
+# Formatting: **bold**, *italic*, __underline__, [link text](https://...), new line = line break.
+# No LaTeX needed: characters like & % _ € are handled automatically.
+# Newest entries go at the top. `./cv add` inserts a new entry here for you.
+
+title:
+  en: University Service
+  it: Incarichi Universitari
+intro:
+  en: My university service at Ca' Foscari includes the current and previous roles listed below.
+  it: Di seguito sono elencati gli incarichi universitari attuali e precedenti presso l'Università Ca' Foscari Venezia.
+
+entries:
+
+  - title: Università Ca' Foscari Venezia
+    subtitle:
+      en: Vice-Rector for Communication
+      it: Prorettore alla Comunicazione
+    when: since 2026-10
+    short: service
+    text:
+      en: With the Rector's delegation for communication, I contribute to defining and coordinating Ca' Foscari's institutional communication strategy, including media relations, digital channels and the promotion of the University's research and teaching.
+      it: Con delega rettorale alla comunicazione, contribuisco a definire e coordinare la strategia di comunicazione istituzionale di Ca' Foscari, incluse le relazioni con i media, i canali digitali e la valorizzazione della ricerca e della didattica dell'Ateneo.
+
+  - title: Università Ca' Foscari Venezia
+    subtitle:
+      en: Teaching Coordinator
+      it: Coordinatore Collegio
+    when: 2024-04 to 2026-11
+    text:
+      en: As the Coordinator of the educational college, appointed by the DAIS Department Council of Ca' Foscari on 26.03.2024, for Environmental Sciences, I managed the supervision and implementation of the Study Program, including its continuous review. I promoted the Quality Assurance process, aligning it with the strategic objectives of the University and the Department, and ensured compliance with the guidelines of ANVUR (National Agency for the Evaluation of the University and Research Systems).
+      it: Come Coordinatore del collegio didattico in Scienze Ambientali, nominato dal Consiglio del Dipartimento DAIS di Ca' Foscari il 26.03.2024, gestivo la supervisione e l'implementazione del Programma di Studio in Scienze Ambientali, inclusa la sua continua revisione. Promuovevo il processo di Garanzia della Qualità, allineandolo agli obiettivi strategici dell'Università e del Dipartimento.
+    short: service
+
+  - title: Università Ca' Foscari Venezia
+    subtitle:
+      en: Ph.D. Program Board
+      it: Collegio di Dottorato
+    when: 2023-05 to present
+    text:
+      en: I am a member of the Ph.D. Program Board (Collegio di dottorato) for the *"Doctoral of National Interest in Polar Sciences"* at Ca' Foscari University of Venice.
+      it: Sono membro del Collegio di Dottorato per il *"Dottorato di Interesse Nazionale in Scienze Polari"* presso l'Università Ca' Foscari di Venezia.
+    short: service
+
+  - title: Università Ca' Foscari Venezia
+    subtitle:
+      en: Ph.D. Program Board
+      it: Collegio di Dottorato
+    when: 2022-05 to present
+    text:
+      en: I serve on the Ph.D. Program Board (Collegio di dottorato) in *"Polar Sciences"* at Ca' Foscari University of Venice.
+      it: Sono membro del Collegio di Dottorato in *"Scienze Polari"* presso l'Università Ca' Foscari di Venezia.
+
+  - title: Università Ca' Foscari Venezia
+    subtitle:
+      en: ERASMUS Commission
+      it: Commissione ERASMUS
+    when: 2022-12 to present
+    text:
+      en: I am a member of the *"Erasmus Commission for Environmental Sciences"* (nominated by the Ca' Foscari DAIS Department Council on 13.12.2022). In this capacity, I assist in overseeing ERASMUS scholarship requests and contribute to the internationalization of our student body.
+      it: Sono membro della *"Commissione Erasmus per le Scienze Ambientali"* (nominato dal Consiglio del Dipartimento DAIS di Ca' Foscari il 13.12.2022). Supervisiono le richieste di borse di studio ERASMUS e contribuisco all'internazionalizzazione del nostro corpo studentesco.
+
+  - title: Università Ca' Foscari Venezia
+    subtitle: ERC Board
+    when: 2022-09 to present
+    text:
+      en: As a member of the *"Ca' Foscari ERC Board"* (appointed by Ca' Foscari Rector’s Decree 815/2022), I evaluate applications and act as a liaison between my Department and Principal Investigators of ERC grants who initially selected a different Italian or foreign institution as their Host Institution but intend to transfer to Ca' Foscari. I actively seek out talented researchers and initiate contact with them.
+      it: Sono membro dell'ERC Board di Ca' Foscari (nominato con Decreto Rettorale di Ca' Foscari 815/2022), valuto le domande e fungo da collegamento tra il mio Dipartimento e i Principal Investigators dei progetti ERC che inizialmente avevano scelto un'altra istituzione italiana o straniera come Istituzione Ospitante ma intendono trasferirsi a Ca' Foscari. Cerco attivamente ricercatori di talento e avvio contatti con loro.
+    short: service
+
+  - title: Università Ca' Foscari Venezia
+    subtitle: ESA Lab
+    when: 2022 to present
+    text:
+      en: I am a member of the *"ESA Lab@CaFoscari"* Steering Committee (Ca' Foscari and European Space Agency), which promotes, coordinates, and supports research activities, scientific collaborations, teaching initiatives, and scientific events related to space data and related research.
+      it: Sono membro del Comitato Direttivo di *"ESA Lab@Ca' Foscari"* (Ca' Foscari e Agenzia Spaziale Europea), che promuove, coordina e supporta le attività di ricerca, le collaborazioni scientifiche, le iniziative didattiche e gli eventi scientifici relativi ai dati e alla ricerca spaziale.
+    short: service

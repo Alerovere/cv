@@ -1,0 +1,59 @@
+# Section of the long CV (18-funding-co-pi.yaml).
+# Every text field is either one string (used for both languages) or
+#   en: English text
+#   it: Italian text
+# Formatting: **bold**, *italic*, __underline__, [link text](https://...), new line = line break.
+# No LaTeX needed: characters like & % _ € are handled automatically.
+# Newest entries go at the top. `./cv add` inserts a new entry here for you.
+
+title:
+  en: Research Projects Contributed as Co-PI
+  it: Finanziamenti per la Ricerca come Co-PI
+new_page: true
+intro:
+  en: I have participated in several research projects as co-Principal Investigator (Co-PI). Within this role, I typically contribute expertise in the writing of grant proposals and actively engage in the sections of the projects under my specialization. All projects listed here were awarded following peer-review processes by expert panels.
+  it: Ho partecipato a diversi progetti di ricerca come co-Principal Investigator (Co-PI) o partner esterno. In questo ruolo, contribuisco tipicamente con la mia competenza nella redazione delle proposte di finanziamento e partecipo attivamente alle parti dei progetti rientranti nella mia specializzazione. Tutti i progetti elencati qui sono stati assegnati seguendo processi di peer-review da parte di panel di esperti.
+
+entries:
+
+  - title: Horizon Europe
+    subtitle: SeaStrong
+    when: 2026-09 to 2031-02
+    text:
+      en: '**Amount (Ca'' Foscari share): ~399 Thousand €.** Horizon Europe Research and Innovation Action "Stronger Together: The Role of Connectivity in Safeguarding Functioning Coastal Ecosystems under Global Change" (SeaStrong, grant 101286483; total EU contribution ~6 Million €), coordinated by the University of Bremen. Role: Work Package leader.'
+      it: '**Totale (quota Ca'' Foscari): ~399 Mila €.** Research and Innovation Action Horizon Europe "Stronger Together: The Role of Connectivity in Safeguarding Functioning Coastal Ecosystems under Global Change" (SeaStrong, grant 101286483; contributo UE complessivo ~6 Milioni €), coordinato dall''Università di Brema. Ruolo: Work Package leader.'
+
+  - title: DFG
+    subtitle: Holocene and Anthropocene Sea-Level Records from Indonesia
+    when: 2019 to 2024
+    text:
+      en: '**Amount: ~298 Thousand €.** Grant by the German Science Foundation (DFG) under the Priority Programme "Regional Sea Level Change and Society". The total funding includes indirect costs. Lead PIs: Prof. Dr. Hildegard Westphal, Dr. Thomas Mann.'
+      it: '**Totale: ~298 Mila €.** Finanziamento dalla German Science Foundation (DFG) nell''ambito del Priority Programme "Regional Sea Level Change and Society". PI: Prof. Dr. Hildegard Westphal, Dr. Thomas Mann.'
+
+  - title: Leibniz ZMT
+    subtitle: FlyBack
+    when: 2019 to 2021
+    text:
+      en: '**Amount: ~120 Thousand €.** External partner in the funding from the Leibniz Center for Tropical Marine Research (ZMT) Core Budget for the project "Back and Fore: Flying drones over Backreefs to infer shoreline protection and fish biomass production sustained by barrier reefs (FlyBack)". Lead PI: Dr. Sonia Bejarano.'
+      it: '**Totale: ~120 Mila €.** External partner nel finanziamento dal Leibniz Center for Tropical Marine Research (ZMT) Core Budget per il progetto "Back and Fore: Flying drones over Backreefs to infer shoreline protection and fish biomass production sustained by barrier reefs (FlyBack)". PI: Dr. Sonia Bejarano.'
+
+  - title: Helmholtz Exzellenznetzwerks
+    subtitle: POSY
+    when: 2018 to 2020
+    text:
+      en: '**Amount: ~400 Thousand €.** Funding for the Helmholtz Exzellenznetzwerks POSY project, "The Polar System and its Effects on the Ocean Floor – Activity 1 - Polar Climate Sensitivity and Response in a Warmer World: Antarctic Ice-Sheet Melting, Sea-Ice and Sea Level Changes". Lead PIs: Prof. Dr. Gesine Mollenhauer, Prof. Dr. Ralf Tiedemann, Prof. Dr. Dierk Hebbeln.'
+      it: '**Totale: ~400 Mila €.** Finanziamento per il progetto Helmholtz Exzellenznetzwerks POSY, "The Polar System and its Effects on the Ocean Floor – Activity 1 - Polar Climate Sensitivity and Response in a Warmer World: Antarctic Ice-Sheet Melting, Sea-Ice and Sea Level Changes". PI: Prof. Dr. Gesine Mollenhauer, Prof. Dr. Ralf Tiedemann, Prof. Dr. Dierk Hebbeln.'
+
+  - title: Leibniz ZMT
+    subtitle: ZMT PRO
+    when: 2016 to 2017
+    text:
+      en: '**Amount: 127 Thousand €.** Funding from the Leibniz Center for Tropical Marine Research (ZMT) Core Budget for the project "ZMT PRO – A ZMT Portal to Explore New Research Opportunities". Lead PI: Prof. Dr. Nils Moosdorf.'
+      it: '**Totale: 127 Mila €.** Finanziamento dal Leibniz Center for Tropical Marine Research (ZMT) Core Budget per il progetto "ZMT PRO – A ZMT Portal to Explore New Research Opportunities". PI: Prof. Dr. Nils Moosdorf.'
+
+  - title: UWA
+    subtitle: Research Collaboration Awards
+    when: '2015'
+    text:
+      en: '**Amount: ~14 Thousand $ (AU).** University of Western Australia Research Collaboration Awards. "Paleoshorelines and drowned reefs of WA: predicting future sea–level rise from past sea–level change". Lead PIs: Dr. Julien Bourget, Dr. Jody Webster, Dr. Michael O''Leary.'
+      it: '**Totale: ~14 Mila $ (AU).** University of Western Australia Research Collaboration Awards. "Paleoshorelines and drowned reefs of WA: predicting future sea–level rise from past sea–level change". PI: Dr. Julien Bourget, Dr. Jody Webster, Dr. Michael O''Leary.'

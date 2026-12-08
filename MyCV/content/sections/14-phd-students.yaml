@@ -1,0 +1,71 @@
+# Section of the long CV (14-phd-students.yaml).
+# Every text field is either one string (used for both languages) or
+#   en: English text
+#   it: Italian text
+# Formatting: **bold**, *italic*, __underline__, [link text](https://...), new line = line break.
+# No LaTeX needed: characters like & % _ € are handled automatically.
+# Newest entries go at the top. `./cv add` inserts a new entry here for you.
+
+title:
+  en: PhD Students supervised
+  it: Dottorati di ricerca
+compact: true   # smaller headings, tighter spacing
+intro:
+  en: I supervised {{count}} doctoral students until the completion of their thesis.
+  it: Ho supervisionato {{count}} studenti di dottorato fino al completamento del loro percorso.
+
+entries:
+
+  - title: Karla Rubio Sandoval
+    subtitle: Universität Bremen
+    when: 2019 to 2024
+    details:
+      - label:
+          en: Thesis
+          it: Tesi
+        text: Drivers of Pleistocene to Holocene sea-level changes in the Southwestern Atlantic.
+      - label:
+          en: Current position
+          it: Posizione attuale
+        text:
+          en: Will start a postdoc at the Universidad Nacional Autónoma de México (UNAM).
+          it: In attesa di iniziare post-doc presso la Universidad Nacional Autónoma de México (UNAM).
+
+  - title: Patrick Boyden
+    subtitle: Universität Bremen
+    when: 2019 to 2022
+    details:
+      - label:
+          en: Thesis
+          it: Tesi
+        text: 'Last interglacial sea level in the western Indian Ocean: multifaceted approach to paleo relative sea level indicator interpretation and analysis.'
+      - label:
+          en: Current position
+          it: Posizione attuale
+        text: Postdoc at Universität Bremen.
+
+  - title: Maren Wohltmann Bender
+    subtitle: Universität Bremen
+    when: 2016 to 2020
+    details:
+      - label:
+          en: Thesis
+          it: Tesi
+        text: Holocene sea-level changes in Southeast Asia.
+      - label:
+          en: Current position
+          it: Posizione attuale
+        text: State Office GeoInformation Bremen.
+
+  - title: Thomas Lorscheid
+    subtitle: Universität Bremen
+    when: 2014 to 2017
+    details:
+      - label:
+          en: Thesis
+          it: Tesi
+        text: 'MIS 5e relative sea level indicators : new methodologies to sustain the quantitative estimate of past sea level changes.'
+      - label:
+          en: Current position
+          it: Posizione attuale
+        text: Geodetic office - Frankfurt Am Main.
