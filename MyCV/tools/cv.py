@@ -365,7 +365,14 @@ def render_long(state, lang):
            "{\\fontsize{36}{36}\\selectfont\\interthin %s \\interheavy %s} \\\\ \\bigskip" % (esc(p["first_name"]), esc(p["last_name"])),
            "{\\fontsize{14}{14}\\selectfont\\interthin %s}\\\\ \\bigskip" % ("Curriculum Vitae - English version" if lang == "en" else "Curriculum Vitae - Versione Italiana"),
            "{\\color{icnclr}\\faEnvelope[regular]} \\href{mailto:%s}{%s}" % (p["email"], esc(p["email"])),
-           "\\end{center}", ""]
+           ]
+    if p.get("social"):  # same links as the short CV, one row under the email
+        fa5 = {"youtube-play": "youtube", "twitter-square": "twitter-square", "facebook-official": "facebook-square"}
+        icon = lambda name: "\\fa" + "".join(w.capitalize() for w in fa5.get(name, name).split("-"))  # noqa: E731
+        out.append("\\\\[0.4em]{\\footnotesize " + "\\hspace{1em plus 0.5em} ".join(
+            "\\mbox{{\\color{icnclr}%s} \\href{%s}{%s}}" % (icon(x["icon"]), x["url"].replace("%", "\\%").replace("#", "\\#"), esc(x["text"]))
+            for x in p["social"]) + "}")
+    out += ["\\end{center}", ""]
     first = True
     for sec in state["sections"]:
         if sec.get("new_page") and not first:
