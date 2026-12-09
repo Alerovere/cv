@@ -7,28 +7,64 @@
 # Newest entries go at the top. `./cv add` inserts a new entry here for you.
 
 title:
-  en: Geographical research focus
-  it: Aree di ricerca
+  en: Research themes and field areas
+  it: Temi e aree di ricerca
 new_page: true
 figure:                   # images in layout/, drawn from the `map:` block below
   en: research-map-en.pdf
   it: research-map-it.pdf
 intro:
-  en: My research spans a broad range of geographical areas, focusing on coastal and sea-level changes. I investigate modern coastal transformations in Germany and Ghana. In tropical areas like Moorea, Tahiti, and Fiji, my studies explore the interactions between modern coastal processes and coral reef ecological dynamics. Additionally, I examine paleo sea-level variations (from the Holocene to the Pliocene) in diverse locations such as the Mediterranean, Cape Verde, the Bahamas, Aruba, Curaçao, Bonaire, Madagascar, Bermuda, Argentina, Brazil, Seychelles, South Africa, and Indonesia. My work also entails studying the underwater topography of coral reefs in the Maldives and ancient sea-level changes on the US East Coast during the Pliocene and Pleistocene epochs. I employ a variety of methodologies to tackle the complexities of marine and coastal geomorphology at these globally distributed sites. I have led research expeditions to all the aforementioned locations, overseeing logistics, securing research permits, and orchestrating the scientific organization of the fieldwork on multiple occasions.
-  it: La mia ricerca copre una vasta gamma di aree geografiche, con un focus sui cambiamenti costieri e del livello del mare. Indago le dinamiche costiere moderne in Germania e Ghana. In località tropicali come Moorea, Tahiti e Fiji, i miei studi esplorano le interazioni tra i processi costieri moderni e le dinamiche ecologiche delle barriere coralline. Inoltre, esamino le variazioni del livello del mare paleo (dal Olocene al Pliocene) in diverse località come il Mediterraneo, Capo Verde, le Bahamas, Aruba, Curaçao, Bonaire, Madagascar, Bermuda, Argentina, Brasile, Seychelles, Sud Africa e Indonesia. Il mio lavoro include anche lo studio della topografia sottomarina delle barriere coralline nelle Maldive e i cambiamenti del livello del mare passati sulla costa est degli Stati Uniti durante il Pliocene e il Pleistocene. Utilizzo una varietà di metodologie per affrontare le complessità legate allo studio della geomorfologia marina e costiera in questi siti distribuiti a livello globale. Ho guidato spedizioni di ricerca in tutte le località sopra menzionate, supervisionando la logistica, ottenendo i permessi di ricerca e organizzando scientificamente il lavoro di campo in diverse occasioni.
+  en: "My research follows coasts and sea level through time, from the Pliocene to the present. It is organised around six themes, which the map below links to 24 field regions on six continents. At its core is the reconstruction of past sea levels and ice sheets, from Pliocene and Last Interglacial shorelines in Patagonia, South Africa, the US Atlantic coast and the Caribbean to Holocene records in the Mediterranean and Indonesia. The same geological archives record extreme events: boulders and beach ridges left by past storms and tsunamis in Cape Verde, the Bahamas, the ABC islands and Sicily. In the tropics I study how coral reefs and coastal ecosystems build and protect coastlines, from the Maldives to French Polynesia and, within the SEASTRONG project, in Belize, the Seychelles and Fiji. I also follow how coasts are changing today, in Ghana, on Sylt and along the Ligurian coast. At many sites I map coasts and seafloors with drones, photogrammetry and acoustic surveys, and in the Mediterranean my work meets archaeology and geoheritage. This work rests on fieldwork that I have planned and led, from logistics and research permits to the scientific coordination of the team."
+  it: "La mia ricerca segue le coste e il livello del mare nel tempo, dal Pliocene a oggi. È organizzata in sei temi, che la mappa qui sotto collega a 24 aree di studio in sei continenti. Il nucleo è la ricostruzione dei livelli del mare e delle calotte glaciali del passato: dalle linee di riva del Pliocene e dell'Ultimo Interglaciale in Patagonia, Sudafrica, sulla costa atlantica degli Stati Uniti e nei Caraibi, fino ai record olocenici del Mediterraneo e dell'Indonesia. Gli stessi archivi geologici registrano anche gli eventi estremi, cioè massi e cordoni litorali lasciati da tempeste e tsunami del passato a Capo Verde, alle Bahamas, nelle isole ABC e in Sicilia. Nei tropici studio come le barriere coralline e gli ecosistemi costieri costruiscono e proteggono le coste, dalle Maldive alla Polinesia francese e, nel progetto SEASTRONG, in Belize, alle Seychelles e alle Fiji. Seguo inoltre come cambiano oggi le coste, in Ghana, a Sylt e lungo la costa ligure. In molti siti mappo coste e fondali con droni, fotogrammetria e rilievi acustici, e nel Mediterraneo il mio lavoro incontra l'archeologia e il geopatrimonio. Alla base c'è il lavoro di campo che ho pianificato e guidato, dalla logistica e i permessi di ricerca al coordinamento scientifico del gruppo."
 
 # The infographic under the text. `./cv build` redraws it when this block changes.
 # themes: one colour each (hex). sites: lat/lon in decimal degrees (south and west negative),
 # region = continent (counted in the headline), themes = one or two theme keys,
 # en/it = one-line description. Sites are numbered west to east automatically.
 map:
-  themes:
-    sea-level: {color: "#1f5f8b", en: Past sea levels & ice sheets, it: Livelli del mare passati e calotte}
-    extreme:   {color: "#e08e2b", en: Extreme events, it: Eventi estremi}
-    reefs:     {color: "#e76f51", en: Reefs & coastal ecosystems, it: Reef ed ecosistemi costieri}
-    coastal:   {color: "#2a9d8f", en: Changing coasts today, it: Coste che cambiano oggi}
-    mapping:   {color: "#7b5ea7", en: Coastal & seafloor mapping, it: Mappatura costiera e dei fondali}
-    geoarch:   {color: "#a0785a", en: Geoarchaeology & geoheritage, it: Geoarcheologia e geopatrimonio}
+  themes:   # name shown in the legend, `def` = one-line definition under it
+    sea-level:
+      color: "#1f5f8b"
+      en: "Sea-level & ice-sheet history"
+      it: "Storia del livello del mare e dei ghiacci"
+      def:
+        en: "Pliocene to Holocene shorelines, GIA, dynamic topography"
+        it: "Linee di riva dal Pliocene all'Olocene, GIA, topografia dinamica"
+    extreme:
+      color: "#e08e2b"
+      en: "Paleo-storms & tsunamis"
+      it: "Paleo-tempeste e tsunami"
+      def:
+        en: "Boulders and beach ridges as records of extreme waves"
+        it: "Massi e cordoni litorali come archivi di onde estreme"
+    reefs:
+      color: "#e76f51"
+      en: "Reef & coastal ecosystems"
+      it: "Ecosistemi di reef e costieri"
+      def:
+        en: "Corals, seagrass and coralligenous that build and shield coasts"
+        it: "Coralli, posidonia e coralligeno che costruiscono e proteggono le coste"
+    coastal:
+      color: "#2a9d8f"
+      en: "Present-day coastal change"
+      it: "Dinamiche costiere attuali"
+      def:
+        en: "Erosion, nourishment, subsidence, future sea-level rise"
+        it: "Erosione, ripascimenti, subsidenza, innalzamento futuro"
+    mapping:
+      color: "#7b5ea7"
+      en: "Coastal & seafloor mapping"
+      it: "Mappatura di coste e fondali"
+      def:
+        en: "Drones, photogrammetry, LiDAR, acoustic surveys"
+        it: "Droni, fotogrammetria, LiDAR, rilievi acustici"
+    geoarch:
+      color: "#a0785a"
+      en: "Geoarchaeology & geoheritage"
+      it: "Geoarcheologia e geopatrimonio"
+      def:
+        en: "Coastal landscapes of past societies and their protection"
+        it: "Paesaggi costieri delle società antiche e loro tutela"
   # Sites inside this box are drawn in an enlarged inset in the empty south-east Pacific.
   inset:
     en: Mediterranean

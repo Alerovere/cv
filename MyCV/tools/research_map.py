@@ -112,7 +112,8 @@ def draw(data, lang, paths, out):
     cols = 3
     per = -(-len(sites) // cols)
     legend_rows = -(-len(themes) // cols)
-    chip_h = 0.2 * legend_rows + 0.16
+    leg_row = 0.36 if any(t.get("def") for t in themes.values()) else 0.2
+    chip_h = leg_row * legend_rows + 0.12
     row = 0.29
     list_h = per * row + 0.14
     height = stat_h + gap + map_h + gap + chip_h + list_h
@@ -167,21 +168,30 @@ def draw(data, lang, paths, out):
                 disc(ins, s["lon"], s["lat"], r, colors(s), i, 6.2, ins.transData, halo=True)
         ax.plot([x0, left + w_deg], [y0, top], color=ACCENT, lw=0.5, ls=(0, (2, 2)), zorder=2)
 
-    # ---- theme legend with counts, on a grid aligned with the list below
+    # ---- theme legend, on a grid aligned with the list below
     colw = width / cols
     y_leg = y_map - gap - 0.12
     for k, (key, t) in enumerate(themes.items()):
         c, r = k % cols, k // cols
-        x, y = c * colw + 0.08, y_leg - r * 0.2
-        count = sum(key in s["themes"] for s in sites)
+        x, y = c * colw + 0.08, y_leg - r * leg_row
         disc(ax0, x, y, 0.06, [t["color"]], None, 0, inch)
         lab = ax0.text(x + 0.14, y, pick(t, lang), ha="left", va="center_baseline", fontsize=7.2,
                        color=INK, fontweight="semibold", transform=inch)
-        fig.canvas.draw()
-        bb = lab.get_window_extent().transformed(inch.inverted())
-        ax0.text(bb.x1 + 0.05, y, str(count), ha="left", va="center_baseline", fontsize=7.2, color=MUTED,
-                 transform=inch)
-    y_rule = y_map - gap - chip_h + 0.02
+        fit(fig, lab, colw - 0.26)
+        if t.get("def"):
+            words, lines = pick(t["def"], lang).split(), [""]
+            for word in words:  # wrap onto at most two lines
+                trial = (lines[-1] + " " + word).strip()
+                probe = ax0.text(0, 0, trial, fontsize=5.9, transform=inch)
+                too_wide = probe.get_window_extent(fig.canvas.get_renderer()).width / fig.dpi > colw - 0.26
+                probe.remove()
+                if too_wide and lines[-1]:
+                    lines.append(word)
+                else:
+                    lines[-1] = trial
+            ax0.text(x + 0.14, y - 0.075, "\n".join(lines[:2]), ha="left", va="top", fontsize=5.9,
+                     color=MUTED, linespacing=1.15, transform=inch)
+    y_rule = y_map - gap - chip_h - 0.02
     ax0.plot([0, width], [y_rule] * 2, color=RULE, lw=0.6, transform=inch)
 
     # ---- numbered list
